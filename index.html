@@ -1,0 +1,1425 @@
+<!DOCTYPE html>
+<html lang="es" class="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Estudio de Ondas Orgánicas — Diseño Paramétrico & Branding</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=EB+Garamond:ital,wght@0,500;0,600;0,700;1,400;1,600&family=Montserrat:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" />
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Montserrat', 'sans-serif'],
+            serif: ['EB Garamond', 'Georgia', 'serif'],
+            mono: ['JetBrains Mono', 'monospace'],
+          },
+          colors: {
+            studio: {
+              bg: '#161912',
+              panel: '#25291E',
+              border: '#3a4230',
+              accent: '#51673A',
+              gold: '#DAA520',
+              violet: '#31081F',
+            }
+          }
+        }
+      }
+    };
+  </script>
+  <style>
+    /* Estilos personalizados para sliders y cuadrícula transparente */
+    input[type="range"] {
+      -webkit-appearance: none;
+      appearance: none;
+      background: transparent;
+      cursor: pointer;
+    }
+    input[type="range"]::-webkit-slider-runnable-track {
+      height: 6px;
+      border-radius: 999px;
+      background: #3a4230;
+    }
+    input[type="range"]::-webkit-slider-thumb {
+      -webkit-appearance: none;
+      appearance: none;
+      margin-top: -5px;
+      background-color: #DAA520;
+      height: 16px;
+      width: 16px;
+      border-radius: 999px;
+      border: 2px solid #25291E;
+      box-shadow: 0 0 0 2px rgba(218, 165, 32, 0.35);
+      transition: transform 0.12s ease, background-color 0.12s ease;
+    }
+    input[type="range"]::-webkit-slider-thumb:hover {
+      transform: scale(1.12);
+      background-color: #eab938;
+    }
+    .bg-solid-light {
+      background-color: #f7f7f4;
+    }
+    .bg-solid-dark {
+      background-color: #090b08;
+    }
+    .checkerboard-light {
+      background-color: #ffffff;
+      background-image:
+        linear-gradient(45deg, #f3f4ef 25%, transparent 25%),
+        linear-gradient(-45deg, #f3f4ef 25%, transparent 25%),
+        linear-gradient(45deg, transparent 75%, #f3f4ef 75%),
+        linear-gradient(-45deg, transparent 75%, #f3f4ef 75%);
+      background-size: 20px 20px;
+      background-position: 0 0, 0 10px, 10px -10px, -10px 0;
+    }
+    .checkerboard-dark {
+      background-color: #050605;
+      background-image:
+        linear-gradient(45deg, #11140e 25%, transparent 25%),
+        linear-gradient(-45deg, #11140e 25%, transparent 25%),
+        linear-gradient(45deg, transparent 75%, #11140e 75%),
+        linear-gradient(-45deg, transparent 75%, #11140e 75%);
+      background-size: 20px 20px;
+      background-position: 0 0, 0 10px, 10px -10px, -10px 0;
+    }
+    @keyframes waveFlowSlow {
+      0%, 100% { transform: translateX(0px); }
+      50% { transform: translateX(-14px); }
+    }
+    .section-wave-flow {
+      animation: waveFlowSlow 12s ease-in-out infinite;
+    }
+  </style>
+</head>
+<body class="bg-studio-bg text-stone-100 font-sans antialiased min-h-screen flex flex-col selection:bg-amber-500/30">
+
+  <!-- Barra Superior con Identidad Laurel Agencia 360° -->
+  <header class="bg-studio-panel/95 backdrop-blur-md sticky top-0 z-30">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 py-3.5 flex flex-wrap items-center justify-between gap-3">
+      <div class="flex items-center gap-3">
+        <div class="w-9 h-9 rounded-xl bg-[#51673A]/35 border border-[#DAA520]/45 flex items-center justify-center text-[#DAA520]">
+          <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+            <path d="M2 12c3-4 6-4 9 0s6 4 9 0" />
+            <path d="M2 16c3-3 6-3 9 0s6 3 9 0" opacity="0.6" />
+          </svg>
+        </div>
+        <div>
+          <h1 class="font-serif text-lg sm:text-xl font-bold uppercase tracking-wide text-white flex items-center gap-2">
+            Estudio de Ondas Orgánicas
+            <span class="text-[11px] font-sans font-medium uppercase px-2.5 py-0.5 rounded-full bg-[#51673A]/40 text-[#DAA520] border border-[#DAA520]/40">Laurel Agencia 360°</span>
+          </h1>
+          <p class="text-xs text-stone-300/85 font-sans">Generador paramétrico · Paletas & Tipografía Laurel (EB Garamond & Montserrat)</p>
+        </div>
+      </div>
+
+      <!-- Acciones de Exportación -->
+      <div class="flex flex-wrap items-center gap-2">
+        <button id="btn-copy-svg" type="button"
+          class="px-3 py-2 rounded-xl text-xs font-medium bg-[#1a1e15] hover:bg-[#313828] text-stone-200 border border-studio-border transition flex items-center gap-1.5 cursor-pointer">
+          <svg class="w-3.5 h-3.5 text-[#DAA520]" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect>
+            <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path>
+          </svg>
+          Copiar SVG
+        </button>
+
+        <button id="btn-download-svg" type="button"
+          class="px-3.5 py-2 rounded-xl text-xs font-medium bg-[#51673A] hover:bg-[#5f7844] text-white border border-[#6e8a50] transition flex items-center gap-1.5 cursor-pointer">
+          <svg class="w-3.5 h-3.5 text-[#DAA520]" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path>
+            <polyline points="7 10 12 15 17 10"></polyline>
+            <line x1="12" y1="15" x2="12" y2="3"></line>
+          </svg>
+          Descargar .SVG
+        </button>
+
+        <button id="btn-download-png" type="button"
+          class="px-3.5 py-2 rounded-xl text-xs font-semibold bg-[#DAA520] hover:bg-[#e5b22e] text-[#25291E] shadow-lg shadow-black/40 transition flex items-center gap-1.5 cursor-pointer">
+          <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path>
+            <polyline points="7 10 12 15 17 10"></polyline>
+            <line x1="12" y1="15" x2="12" y2="3"></line>
+          </svg>
+          Exportar .PNG
+        </button>
+      </div>
+    </div>
+
+    <!-- Transición de Curva Orgánica: Cabecera -> Área de Trabajo -->
+    <div class="w-full overflow-hidden leading-none pointer-events-none select-none bg-studio-bg">
+      <svg class="w-[104%] -ml-[2%] h-5 sm:h-6 block section-wave-flow" viewBox="0 0 1440 44" preserveAspectRatio="none" shape-rendering="geometricPrecision">
+        <path d="M0,0 L1440,0 L1440,14 C1200,36 960,2 720,18 C480,34 240,4 0,20 Z" fill="#25291E" fill-opacity="0.96" />
+        <path d="M0,20 C240,4 480,34 720,18 C960,2 1200,36 1440,14" fill="none" stroke="#DAA520" stroke-width="1.6" stroke-opacity="0.7" stroke-linecap="round" />
+        <path d="M0,26 C280,10 520,38 760,22 C1000,6 1220,32 1440,19" fill="none" stroke="#51673A" stroke-width="1.2" stroke-opacity="0.65" stroke-linecap="round" />
+        <path d="M0,32 C320,18 560,40 820,27 C1060,14 1260,35 1440,24" fill="none" stroke="#51673A" stroke-width="0.9" stroke-opacity="0.35" stroke-linecap="round" />
+      </svg>
+    </div>
+  </header>
+
+  <!-- Contenedor Principal -->
+  <main class="flex-1 max-w-7xl w-full mx-auto px-4 sm:px-6 py-5 grid grid-cols-1 lg:grid-cols-12 gap-6">
+
+    <!-- Columna Izquierda: Lienzo Interactivo y Vista Editorial -->
+    <section class="lg:col-span-7 xl:col-span-8 flex flex-col gap-2">
+
+      <!-- Presets Rápidos -->
+      <div class="bg-studio-panel border border-studio-border rounded-2xl p-3.5 flex flex-wrap items-center justify-between gap-2">
+        <span class="text-xs font-medium text-[#DAA520] uppercase tracking-wider px-1">Presets:</span>
+        <div class="flex flex-wrap gap-1.5">
+          <button type="button" data-preset="seccion" class="preset-btn px-3 py-1.5 rounded-xl text-xs font-medium bg-[#51673A]/45 text-[#DAA520] border border-[#DAA520]/45 transition cursor-pointer">
+            Separador Sección (3 capas)
+          </button>
+          <button type="button" data-preset="principal" class="preset-btn px-3 py-1.5 rounded-xl text-xs font-medium bg-[#1a1e15] hover:bg-[#313828] text-stone-300 border border-studio-border transition cursor-pointer">
+            Principal (4 capas)
+          </button>
+          <button type="button" data-preset="portada" class="preset-btn px-3 py-1.5 rounded-xl text-xs font-medium bg-[#1a1e15] hover:bg-[#313828] text-stone-300 border border-studio-border transition cursor-pointer">
+            Borde Portada (5 capas)
+          </button>
+          <button type="button" data-preset="transversal" class="preset-btn px-3 py-1.5 rounded-xl text-xs font-medium bg-[#1a1e15] hover:bg-[#313828] text-stone-300 border border-studio-border transition cursor-pointer">
+            Header Transversal
+          </button>
+          <button type="button" data-preset="footer" class="preset-btn px-3 py-1.5 rounded-xl text-xs font-medium bg-[#1a1e15] hover:bg-[#313828] text-stone-300 border border-studio-border transition cursor-pointer">
+            Pie de Página (2 capas)
+          </button>
+          <button type="button" data-preset="logaritmica" class="preset-btn px-3 py-1.5 rounded-xl text-xs font-medium bg-[#1a1e15] hover:bg-[#313828] text-stone-300 border border-studio-border transition cursor-pointer">
+            Onda Logarítmica (Match)
+          </button>
+        </div>
+      </div>
+
+      <!-- Transición de Curva entre Presets y Lienzo -->
+      <div class="w-full px-3 py-0.5 pointer-events-none select-none">
+        <svg class="w-full h-4 block" viewBox="0 0 1000 32" preserveAspectRatio="none" shape-rendering="geometricPrecision">
+          <path d="M0,16 C166,4 333,28 500,16 C666,4 833,28 1000,16" fill="none" stroke="#51673A" stroke-width="1.8" stroke-opacity="0.85" stroke-linecap="round" />
+          <path d="M0,19 C200,29 400,5 600,18 C800,30 900,10 1000,14" fill="none" stroke="#DAA520" stroke-width="1.2" stroke-opacity="0.55" stroke-linecap="round" />
+          <path d="M0,13 C250,3 500,27 750,14 C875,8 940,20 1000,18" fill="none" stroke="#51673A" stroke-width="0.9" stroke-opacity="0.4" stroke-linecap="round" />
+        </svg>
+      </div>
+
+      <!-- Visor Principal -->
+      <div class="bg-studio-panel border border-studio-border rounded-2xl overflow-hidden flex flex-col shadow-xl">
+        <!-- Barra de herramientas del lienzo -->
+        <div class="px-4 py-2.5 border-b border-studio-border flex flex-wrap items-center justify-between gap-2 bg-[#1c2017]">
+          <div class="flex items-center gap-2">
+            <span class="w-2.5 h-2.5 rounded-full bg-[#DAA520]"></span>
+            <span class="text-xs font-medium text-stone-200">Lienzo Vectorial en Vivo</span>
+            <span id="hud-dimensions" class="text-[11px] font-mono text-stone-300 bg-[#25291E] border border-studio-border px-2 py-0.5 rounded-md">6.5" × 0.60" (1950 × 180 px @ 300 DPI)</span>
+            <span id="hud-aa-badge" class="text-[11px] font-mono text-[#DAA520] bg-[#51673A]/30 border border-[#DAA520]/30 px-2 py-0.5 rounded-md">Bézier + SSAA 4x</span>
+          </div>
+
+          <div class="flex items-center gap-1.5">
+            <button id="toggle-loupe" type="button" class="px-2.5 py-1 rounded-lg text-xs font-medium bg-[#25291E] text-stone-300 border border-studio-border hover:text-white transition cursor-pointer flex items-center gap-1">
+              <svg class="w-3.5 h-3.5 text-[#DAA520]" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <circle cx="11" cy="11" r="8"></circle>
+                <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+                <line x1="11" y1="8" x2="11" y2="14"></line>
+                <line x1="8" y1="11" x2="14" y2="11"></line>
+              </svg>
+              Lupa 300%
+            </button>
+            <button id="toggle-bg" type="button" class="px-2.5 py-1 rounded-lg text-xs font-medium bg-[#25291E] text-stone-300 border border-studio-border hover:text-white transition cursor-pointer">
+              Fondo: Blanco (Auto)
+            </button>
+            <button id="toggle-grid" type="button" class="px-2.5 py-1 rounded-lg text-xs font-medium bg-[#25291E] text-stone-300 border border-studio-border hover:text-white transition cursor-pointer">
+              Cuadrícula: Off
+            </button>
+            <button id="toggle-editorial" type="button" class="px-2.5 py-1 rounded-lg text-xs font-medium bg-[#25291E] text-stone-300 border border-studio-border hover:text-white transition cursor-pointer">
+              Vista Editorial: Activa
+            </button>
+          </div>
+        </div>
+
+        <!-- Área de Visualización -->
+        <div id="canvas-stage" class="bg-solid-light relative min-h-[340px] sm:min-h-[400px] flex flex-col justify-center items-center p-6 sm:p-10 transition-colors duration-200 overflow-hidden">
+
+          <!-- Simulación de página editorial -->
+          <div id="editorial-page" class="w-full max-w-2xl bg-white shadow-lg rounded-xl border border-stone-200/90 p-6 sm:p-10 transition-all duration-200">
+            <div id="editorial-top-text" class="space-y-2 mb-3">
+              <div id="editorial-kicker-1" class="text-[10px] font-sans font-semibold uppercase tracking-widest text-[#51673A]">Laurel Agencia 360° · Identidad & Composición</div>
+              <h2 id="editorial-heading" class="font-serif text-2xl sm:text-[26px] font-bold uppercase text-[#25291E] tracking-wide leading-snug">Arquitectura de Curvas Armónicas</h2>
+              <p id="editorial-body-1" class="font-sans text-xs sm:text-sm text-stone-600 leading-relaxed">
+                El ojo humano responde de forma natural a las transiciones suaves. Al combinar frecuencias de Fibonacci con desfase áureo, la composición adquiere ritmo orgánico sin competir con la lectura.
+              </p>
+            </div>
+
+            <!-- Contenedor del SVG Generado -->
+            <div id="svg-mount" class="w-full my-2 flex items-center justify-center"></div>
+
+            <div id="editorial-bottom-text" class="space-y-2 mt-3">
+              <div id="editorial-kicker-2" class="text-[10px] font-sans font-semibold uppercase tracking-widest text-[#51673A]">Sistema Editorial · EB Garamond & Montserrat</div>
+              <p id="editorial-body-2" class="font-sans text-xs sm:text-sm text-stone-600 leading-relaxed">
+                Cada capa mantiene un único tono oficial de marca con opacidad y grosor decrecientes, preservando la jerarquía visual tanto en soportes digitales como en impresión.
+              </p>
+            </div>
+          </div>
+
+          <!-- Lupa de Inspección de Anti-Aliasing (300%) -->
+          <div id="aa-loupe" class="hidden pointer-events-none absolute z-20 w-44 h-44 rounded-full border-2 border-[#DAA520] shadow-2xl overflow-hidden bg-white flex flex-col items-center justify-center">
+            <div id="loupe-svg-mount" class="w-full h-full"></div>
+            <div class="absolute bottom-2 px-2 py-0.5 rounded-full bg-[#25291E]/90 text-[9px] font-mono text-[#DAA520] border border-[#DAA520]/40">
+              ZOOM 300% · AA
+            </div>
+          </div>
+
+          <!-- Indicador de Regla de Amplitud -->
+          <div id="amplitude-badge" class="mt-4 px-3 py-1 rounded-full text-[11px] font-mono bg-[#25291E] text-[#DAA520] border border-[#DAA520]/40 shadow">
+            Amplitud: 12% del marco (Dentro del límite editorial ≤ 15%)
+          </div>
+        </div>
+      </div>
+
+      <!-- Transición de Curva entre Lienzo e Inspector SVG/PNG -->
+      <div class="w-full px-3 py-1 pointer-events-none select-none">
+        <svg class="w-full h-5 block" viewBox="0 0 1000 36" preserveAspectRatio="none" shape-rendering="geometricPrecision">
+          <path d="M0,18 C180,32 360,4 540,18 C720,32 880,8 1000,18" fill="none" stroke="#DAA520" stroke-width="1.7" stroke-opacity="0.7" stroke-linecap="round" />
+          <path d="M0,22 C220,8 440,32 660,16 C820,6 910,26 1000,21" fill="none" stroke="#51673A" stroke-width="1.3" stroke-opacity="0.8" stroke-linecap="round" />
+          <path d="M0,14 C150,24 380,6 610,22 C790,34 900,12 1000,15" fill="none" stroke="#51673A" stroke-width="0.9" stroke-opacity="0.45" stroke-linecap="round" />
+        </svg>
+      </div>
+
+      <!-- Inspector de Código SVG + Exportación PNG -->
+      <div class="bg-studio-panel border border-studio-border rounded-2xl p-4 flex flex-col gap-3">
+        <div class="flex items-center justify-between">
+          <span class="text-xs font-medium text-stone-200 flex items-center gap-2">
+            <span class="w-2 h-2 rounded-full bg-[#DAA520]"></span>
+            Código Vectorial SVG & Exportación de Imagen
+          </span>
+          <span id="layer-summary" class="text-[11px] font-mono text-stone-400">3 capas · Bézier C1 · Frec. [1, 1, 2]</span>
+        </div>
+        <pre id="svg-code-preview" class="bg-[#141711] border border-studio-border rounded-xl p-3 text-[11px] font-mono text-stone-300 overflow-x-auto max-h-32 leading-relaxed select-all"></pre>
+
+        <!-- Barra dedicada de Exportación PNG Transparente -->
+        <div class="pt-2.5 border-t border-studio-border/80 flex flex-wrap items-center justify-between gap-3">
+          <div class="flex flex-wrap items-center gap-2">
+            <span class="text-xs font-medium text-stone-200">Exportar imagen PNG (transparente):</span>
+            <div class="inline-flex rounded-lg bg-[#141711] p-0.5 border border-studio-border">
+              <button type="button" data-png-dpi="96" class="png-dpi-btn px-2.5 py-1 rounded-md text-[11px] font-mono text-stone-400 hover:text-white transition cursor-pointer">Web 96 DPI</button>
+              <button type="button" data-png-dpi="150" class="png-dpi-btn px-2.5 py-1 rounded-md text-[11px] font-mono text-stone-400 hover:text-white transition cursor-pointer">Retina 150 DPI</button>
+              <button type="button" data-png-dpi="300" class="png-dpi-btn px-2.5 py-1 rounded-md text-[11px] font-mono bg-[#51673A]/45 text-[#DAA520] border border-[#DAA520]/40 transition cursor-pointer">Impresión 300 DPI</button>
+            </div>
+          </div>
+
+          <button id="btn-export-png-panel" type="button"
+            class="px-4 py-2 rounded-xl text-xs font-semibold bg-[#DAA520] hover:bg-[#e5b22e] text-[#25291E] shadow-md shadow-black/40 transition flex items-center gap-2 cursor-pointer">
+            <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path>
+              <polyline points="7 10 12 15 17 10"></polyline>
+              <line x1="12" y1="15" x2="12" y2="3"></line>
+            </svg>
+            <span id="btn-export-png-label">Descargar PNG (1950 × 180 px)</span>
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- Columna Derecha: Panel de Parámetros -->
+    <aside class="lg:col-span-5 xl:col-span-4 flex flex-col gap-2">
+
+      <!-- Tarjeta 1: Paletas de Marca (Laurel, Nexo y Personalizado) -->
+      <div class="bg-studio-panel border border-studio-border rounded-2xl p-5 space-y-4">
+        <div class="flex items-center justify-between">
+          <h3 class="font-serif text-base font-bold uppercase text-white tracking-wider">Paletas de Marca & Color</h3>
+          <span id="color-hex-label" class="text-xs font-mono text-[#DAA520] bg-[#51673A]/35 border border-[#DAA520]/30 px-2 py-0.5 rounded-md">#51673A</span>
+        </div>
+
+        <!-- Grupo 1: Laurel Agencia 360° -->
+        <div class="space-y-1.5">
+          <div class="flex items-center justify-between">
+            <span class="text-[11px] font-semibold uppercase tracking-wider text-[#DAA520]">Laurel Agencia 360°</span>
+            <span class="text-[10px] font-mono text-stone-400">Identidad Agencia</span>
+          </div>
+          <div class="grid grid-cols-4 gap-2">
+            <button type="button" data-color="#51673A" data-brand="Laurel · Verde Oliva" class="swatch-btn group flex flex-col items-center gap-1 p-1.5 rounded-xl bg-[#181b14] border-2 border-[#DAA520] transition cursor-pointer" title="Verde Oliva (#51673A)">
+              <span class="w-full h-6 rounded-lg shadow-inner" style="background-color: #51673A;"></span>
+              <span class="text-[10px] font-medium text-stone-200 leading-none">Oliva</span>
+            </button>
+            <button type="button" data-color="#DAA520" data-brand="Laurel · Dorado" class="swatch-btn group flex flex-col items-center gap-1 p-1.5 rounded-xl bg-[#181b14] border-2 border-transparent hover:border-stone-500 transition cursor-pointer" title="Dorado (#DAA520)">
+              <span class="w-full h-6 rounded-lg shadow-inner" style="background-color: #DAA520;"></span>
+              <span class="text-[10px] font-medium text-stone-300 leading-none">Dorado</span>
+            </button>
+            <button type="button" data-color="#31081F" data-brand="Laurel · Violeta" class="swatch-btn group flex flex-col items-center gap-1 p-1.5 rounded-xl bg-[#181b14] border-2 border-transparent hover:border-stone-500 transition cursor-pointer" title="Violeta (#31081F)">
+              <span class="w-full h-6 rounded-lg shadow-inner" style="background-color: #31081F;"></span>
+              <span class="text-[10px] font-medium text-stone-300 leading-none">Violeta</span>
+            </button>
+            <button type="button" data-color="#25291E" data-brand="Laurel · Verde Bosque" class="swatch-btn group flex flex-col items-center gap-1 p-1.5 rounded-xl bg-[#181b14] border-2 border-transparent hover:border-stone-500 transition cursor-pointer" title="Verde Bosque (#25291E)">
+              <span class="w-full h-6 rounded-lg shadow-inner border border-stone-600" style="background-color: #25291E;"></span>
+              <span class="text-[10px] font-medium text-stone-300 leading-none">Bosque</span>
+            </button>
+          </div>
+        </div>
+
+        <!-- Grupo 2: Nexo (Cliente — Manual de Marca) -->
+        <div class="space-y-1.5 pt-2 border-t border-studio-border/80">
+          <div class="flex items-center justify-between">
+            <span class="text-[11px] font-semibold uppercase tracking-wider text-sky-300/90">Nexo · Manual de Marca</span>
+            <span class="text-[10px] font-mono text-stone-400">El ADN de tu fuerza</span>
+          </div>
+          <div class="grid grid-cols-4 gap-2">
+            <button type="button" data-color="#F74A3B" data-brand="Nexo · Rojo Coral" class="swatch-btn group flex flex-col items-center gap-1 p-1.5 rounded-xl bg-[#181b14] border-2 border-transparent hover:border-stone-500 transition cursor-pointer" title="Rojo Coral (#F74A3B)">
+              <span class="w-full h-6 rounded-lg shadow-inner" style="background-color: #F74A3B;"></span>
+              <span class="text-[10px] font-medium text-stone-300 leading-none">Coral</span>
+            </button>
+            <button type="button" data-color="#17457C" data-brand="Nexo · Azul Institucional" class="swatch-btn group flex flex-col items-center gap-1 p-1.5 rounded-xl bg-[#181b14] border-2 border-transparent hover:border-stone-500 transition cursor-pointer" title="Azul Nexo (#17457C)">
+              <span class="w-full h-6 rounded-lg shadow-inner" style="background-color: #17457C;"></span>
+              <span class="text-[10px] font-medium text-stone-300 leading-none">Azul</span>
+            </button>
+            <button type="button" data-color="#000A14" data-brand="Nexo · Negro Profundo" class="swatch-btn group flex flex-col items-center gap-1 p-1.5 rounded-xl bg-[#181b14] border-2 border-transparent hover:border-stone-500 transition cursor-pointer" title="Negro Profundo (#000A14)">
+              <span class="w-full h-6 rounded-lg shadow-inner border border-stone-600" style="background-color: #000A14;"></span>
+              <span class="text-[10px] font-medium text-stone-300 leading-none">Negro</span>
+            </button>
+            <button type="button" data-color="#EFF7FF" data-brand="Nexo · Celeste Hielo" class="swatch-btn group flex flex-col items-center gap-1 p-1.5 rounded-xl bg-[#181b14] border-2 border-transparent hover:border-stone-500 transition cursor-pointer" title="Celeste Hielo (#EFF7FF)">
+              <span class="w-full h-6 rounded-lg shadow-inner border border-stone-500" style="background-color: #EFF7FF;"></span>
+              <span class="text-[10px] font-medium text-stone-300 leading-none">Hielo</span>
+            </button>
+          </div>
+        </div>
+
+        <!-- Grupo 3: Modo Zen (Velas & Aromas) -->
+        <div class="space-y-1.5 pt-2 border-t border-studio-border/80">
+          <div class="flex items-center justify-between">
+            <span class="text-[11px] font-semibold uppercase tracking-wider text-[#c5b0d8]">Modo Zen · Velas & Aromas</span>
+            <span class="text-[10px] font-mono text-stone-400">Crafted for Well-Being</span>
+          </div>
+          <div class="grid grid-cols-4 gap-2">
+            <button type="button" data-color="#556589" data-brand="Modo Zen · Azul Pizarra" class="swatch-btn group flex flex-col items-center gap-1 p-1.5 rounded-xl bg-[#181b14] border-2 border-transparent hover:border-stone-500 transition cursor-pointer" title="Azul Pizarra (#556589)">
+              <span class="w-full h-6 rounded-lg shadow-inner" style="background-color: #556589;"></span>
+              <span class="text-[10px] font-medium text-stone-300 leading-none">Pizarra</span>
+            </button>
+            <button type="button" data-color="#A68CBD" data-brand="Modo Zen · Lavanda Loto" class="swatch-btn group flex flex-col items-center gap-1 p-1.5 rounded-xl bg-[#181b14] border-2 border-transparent hover:border-stone-500 transition cursor-pointer" title="Lavanda Loto (#A68CBD)">
+              <span class="w-full h-6 rounded-lg shadow-inner" style="background-color: #A68CBD;"></span>
+              <span class="text-[10px] font-medium text-stone-300 leading-none">Lavanda</span>
+            </button>
+            <button type="button" data-color="#FFFFFF" data-brand="Modo Zen · Blanco Puro" class="swatch-btn group flex flex-col items-center gap-1 p-1.5 rounded-xl bg-[#181b14] border-2 border-transparent hover:border-stone-500 transition cursor-pointer" title="Blanco Puro (#FFFFFF)">
+              <span class="w-full h-6 rounded-lg shadow-inner border border-stone-500" style="background-color: #FFFFFF;"></span>
+              <span class="text-[10px] font-medium text-stone-300 leading-none">Blanco</span>
+            </button>
+            <button type="button" data-color="#FAF5F0" data-brand="Modo Zen · Marfil Cálido" class="swatch-btn group flex flex-col items-center gap-1 p-1.5 rounded-xl bg-[#181b14] border-2 border-transparent hover:border-stone-500 transition cursor-pointer" title="Marfil Cálido de Fondo (#FAF5F0)">
+              <span class="w-full h-6 rounded-lg shadow-inner border border-stone-500" style="background-color: #FAF5F0;"></span>
+              <span class="text-[10px] font-medium text-stone-300 leading-none">Marfil</span>
+            </button>
+          </div>
+        </div>
+
+        <!-- Grupo 4: Match Empleos (Portal de Empleo — Ondas Logarítmicas) -->
+        <div class="space-y-1.5 pt-2 border-t border-studio-border/80">
+          <div class="flex items-center justify-between">
+            <span class="text-[11px] font-semibold uppercase tracking-wider text-[#36f48c]">Match Empleos</span>
+            <span class="text-[10px] font-mono text-stone-400">Bordes Logarítmicos</span>
+          </div>
+          <div class="grid grid-cols-3 gap-2">
+            <button type="button" data-color="#002147" data-brand="Match Empleos · Azul Prusiano" class="swatch-btn group flex flex-col items-center gap-1 p-1.5 rounded-xl bg-[#181b14] border-2 border-transparent hover:border-stone-500 transition cursor-pointer" title="Azul Prusiano — La Base (#002147)">
+              <span class="w-full h-6 rounded-lg shadow-inner border border-stone-600" style="background-color: #002147;"></span>
+              <span class="text-[10px] font-medium text-stone-300 leading-none">Prusiano</span>
+            </button>
+            <button type="button" data-color="#36F48C" data-brand="Match Empleos · Verde Primaveral" class="swatch-btn group flex flex-col items-center gap-1 p-1.5 rounded-xl bg-[#181b14] border-2 border-transparent hover:border-stone-500 transition cursor-pointer" title="Verde Primaveral — La Señal (#36F48C)">
+              <span class="w-full h-6 rounded-lg shadow-inner" style="background-color: #36F48C;"></span>
+              <span class="text-[10px] font-medium text-stone-300 leading-none">Primaveral</span>
+            </button>
+            <button type="button" data-color="#E9E9E9" data-brand="Match Empleos · Gris Alabastro" class="swatch-btn group flex flex-col items-center gap-1 p-1.5 rounded-xl bg-[#181b14] border-2 border-transparent hover:border-stone-500 transition cursor-pointer" title="Gris Alabastro — El Respiro (#E9E9E9)">
+              <span class="w-full h-6 rounded-lg shadow-inner border border-stone-500" style="background-color: #E9E9E9;"></span>
+              <span class="text-[10px] font-medium text-stone-300 leading-none">Alabastro</span>
+            </button>
+          </div>
+        </div>
+
+        <!-- Grupo 5: Selector Personalizado -->
+        <div class="space-y-1.5 pt-2 border-t border-studio-border/80">
+          <div class="flex items-center justify-between">
+            <span class="text-[11px] font-semibold uppercase tracking-wider text-stone-300">Color Personalizado</span>
+            <span id="active-brand-tag" class="text-[10px] font-mono text-[#DAA520]">Laurel · Verde Oliva</span>
+          </div>
+          <div class="flex items-center gap-2">
+            <label class="relative flex items-center justify-center w-11 h-9 rounded-xl border border-studio-border overflow-hidden cursor-pointer bg-[#181b14] shrink-0" title="Abrir selector libre de color">
+              <input id="input-color" type="color" value="#51673A" class="opacity-0 absolute inset-0 w-full h-full cursor-pointer" />
+              <span id="color-picker-preview" class="w-7 h-5 rounded-md border border-white/25" style="background-color: #51673A;"></span>
+            </label>
+            <input id="input-hex-text" type="text" value="#51673A" maxlength="7" placeholder="#RRGGBB"
+              class="flex-1 bg-[#141711] border border-studio-border focus:border-[#DAA520] rounded-xl px-3 py-1.5 text-xs font-mono text-stone-200 uppercase outline-none transition" />
+          </div>
+        </div>
+
+        <!-- Grupo 6: Combinar Colores en Capas / Armónicos -->
+        <div class="space-y-2.5 pt-2.5 border-t border-studio-border/80">
+          <div class="flex items-center justify-between">
+            <span class="text-[11px] font-semibold uppercase tracking-wider text-[#DAA520]">Combinar Colores en Armónicos</span>
+            <button type="button" id="toggle-multicolor" class="px-2.5 py-1 rounded-lg text-[10px] font-mono bg-[#181b14] text-stone-400 border border-studio-border hover:text-white transition cursor-pointer">
+              Monocromo
+            </button>
+          </div>
+
+          <div id="multicolor-controls" class="hidden space-y-2.5 pt-1">
+            <div class="grid grid-cols-2 gap-2">
+              <!-- Color Capa 2 -->
+              <div class="bg-[#141711] border border-studio-border rounded-xl p-2 flex items-center gap-2">
+                <label class="relative flex items-center justify-center w-7 h-7 rounded-lg border border-studio-border overflow-hidden cursor-pointer shrink-0" title="Color secundario (Capa 2)">
+                  <input id="input-color-2" type="color" value="#DAA520" class="opacity-0 absolute inset-0 w-full h-full cursor-pointer" />
+                  <span id="color-preview-2" class="w-5 h-5 rounded" style="background-color: #DAA520;"></span>
+                </label>
+                <div class="min-w-0">
+                  <div class="text-[10px] text-stone-400 leading-tight">Capa 2</div>
+                  <div id="hex-label-2" class="text-[10px] font-mono text-stone-200 truncate">#DAA520</div>
+                </div>
+              </div>
+
+              <!-- Color Capa 3+ -->
+              <div class="bg-[#141711] border border-studio-border rounded-xl p-2 flex items-center gap-2">
+                <label class="relative flex items-center justify-center w-7 h-7 rounded-lg border border-studio-border overflow-hidden cursor-pointer shrink-0" title="Color terciario (Capa 3+)">
+                  <input id="input-color-3" type="color" value="#31081F" class="opacity-0 absolute inset-0 w-full h-full cursor-pointer" />
+                  <span id="color-preview-3" class="w-5 h-5 rounded" style="background-color: #31081F;"></span>
+                </label>
+                <div class="min-w-0">
+                  <div class="text-[10px] text-stone-400 leading-tight">Capa 3+</div>
+                  <div id="hex-label-3" class="text-[10px] font-mono text-stone-200 truncate">#31081F</div>
+                </div>
+              </div>
+            </div>
+
+            <!-- Combinaciones Rápidas por Marca -->
+            <div class="flex flex-wrap gap-1.5">
+              <button type="button" data-combo="#51673A,#DAA520,#31081F" data-combo-name="Laurel Trío" class="combo-btn px-2 py-1 rounded-lg text-[10px] font-mono bg-[#181b14] hover:bg-[#313828] text-stone-200 border border-studio-border transition cursor-pointer flex items-center gap-1">
+                <span class="w-2 h-2 rounded-full" style="background:#51673A"></span>
+                <span class="w-2 h-2 rounded-full" style="background:#DAA520"></span>
+                <span class="w-2 h-2 rounded-full" style="background:#31081F"></span>
+                Laurel
+              </button>
+              <button type="button" data-combo="#17457C,#F74A3B,#000A14" data-combo-name="Nexo Dúo" class="combo-btn px-2 py-1 rounded-lg text-[10px] font-mono bg-[#181b14] hover:bg-[#313828] text-stone-200 border border-studio-border transition cursor-pointer flex items-center gap-1">
+                <span class="w-2 h-2 rounded-full" style="background:#17457C"></span>
+                <span class="w-2 h-2 rounded-full" style="background:#F74A3B"></span>
+                Nexo
+              </button>
+              <button type="button" data-combo="#556589,#A68CBD,#FFFFFF" data-combo-name="Modo Zen" class="combo-btn px-2 py-1 rounded-lg text-[10px] font-mono bg-[#181b14] hover:bg-[#313828] text-stone-200 border border-studio-border transition cursor-pointer flex items-center gap-1">
+                <span class="w-2 h-2 rounded-full" style="background:#556589"></span>
+                <span class="w-2 h-2 rounded-full" style="background:#A68CBD"></span>
+                Zen
+              </button>
+              <button type="button" data-combo="#002147,#36F48C,#E9E9E9" data-combo-name="Match Empleos" class="combo-btn px-2 py-1 rounded-lg text-[10px] font-mono bg-[#181b14] hover:bg-[#313828] text-stone-200 border border-studio-border transition cursor-pointer flex items-center gap-1">
+                <span class="w-2 h-2 rounded-full" style="background:#002147"></span>
+                <span class="w-2 h-2 rounded-full" style="background:#36F48C"></span>
+                Match
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Transición de Curva entre Paletas y Geometría Sinusoidal -->
+      <div class="w-full px-3 py-0.5 pointer-events-none select-none">
+        <svg class="w-full h-4 block" viewBox="0 0 600 30" preserveAspectRatio="none" shape-rendering="geometricPrecision">
+          <path d="M0,15 C100,3 200,27 300,15 C400,3 500,27 600,15" fill="none" stroke="#51673A" stroke-width="1.7" stroke-opacity="0.85" stroke-linecap="round" />
+          <path d="M0,18 C130,27 260,5 390,17 C490,26 550,9 600,13" fill="none" stroke="#DAA520" stroke-width="1.2" stroke-opacity="0.6" stroke-linecap="round" />
+          <path d="M0,12 C150,4 300,25 450,13 C525,7 565,19 600,17" fill="none" stroke="#51673A" stroke-width="0.9" stroke-opacity="0.4" stroke-linecap="round" />
+        </svg>
+      </div>
+
+      <!-- Tarjeta 2: Ciclos, Amplitud y Frecuencia -->
+      <div class="bg-studio-panel border border-studio-border rounded-2xl p-5 space-y-5">
+        <h3 class="font-serif text-base font-bold uppercase text-white tracking-wider">Geometría Sinusoidal</h3>
+
+        <!-- Control: Ciclos -->
+        <div class="space-y-1.5">
+          <div class="flex justify-between text-xs">
+            <label for="input-cycles" class="font-medium text-stone-200">Ciclos horizontales</label>
+            <span id="val-cycles" class="font-mono text-[#DAA520]">1.5 ciclos</span>
+          </div>
+          <input id="input-cycles" type="range" min="0.5" max="8" step="0.25" value="1.5" class="w-full" />
+          <div class="flex justify-between text-[10px] text-stone-400 font-mono">
+            <span>0.5 (Suave)</span>
+            <span>4.0 (Medio)</span>
+            <span>8.0 (Máx. limpio)</span>
+          </div>
+        </div>
+
+        <!-- Control: Amplitud -->
+        <div class="space-y-1.5">
+          <div class="flex justify-between text-xs">
+            <label for="input-amplitude" class="font-medium text-stone-200">Amplitud vertical</label>
+            <span id="val-amplitude" class="font-mono text-[#DAA520]">12%</span>
+          </div>
+          <input id="input-amplitude" type="range" min="2" max="42" step="1" value="12" class="w-full" />
+          <div class="flex justify-between text-[10px] text-stone-400 font-mono">
+            <span>2% (Sutil)</span>
+            <span class="text-[#DAA520]/80">15% (Óptimo)</span>
+            <span>42% (Expresivo)</span>
+          </div>
+        </div>
+
+        <!-- Control: Frecuencia y Escala -->
+        <div class="space-y-2 pt-1 border-t border-studio-border">
+          <div class="flex justify-between text-xs">
+            <label for="input-freq-mult" class="font-medium text-stone-200">Multiplicador de frecuencia</label>
+            <span id="val-freq-mult" class="font-mono text-[#DAA520]">1.0×</span>
+          </div>
+          <input id="input-freq-mult" type="range" min="0.5" max="3.0" step="0.1" value="1.0" class="w-full" />
+          <div class="grid grid-cols-3 gap-2 pt-1">
+            <button type="button" id="mode-fibonacci" class="freq-mode-btn py-1.5 px-2 rounded-xl text-[11px] font-medium bg-[#51673A]/45 text-[#DAA520] border border-[#DAA520]/40 transition cursor-pointer">
+              Fibonacci
+            </button>
+            <button type="button" id="mode-harmonic" class="freq-mode-btn py-1.5 px-2 rounded-xl text-[11px] font-medium bg-[#181b14] text-stone-400 border border-studio-border hover:text-stone-200 transition cursor-pointer">
+              Armónica
+            </button>
+            <button type="button" id="mode-logarithmic" class="freq-mode-btn py-1.5 px-2 rounded-xl text-[11px] font-medium bg-[#181b14] text-stone-400 border border-studio-border hover:text-stone-200 transition cursor-pointer">
+              Logarítmica
+            </button>
+          </div>
+        </div>
+
+        <!-- Control: Armónicos de Fourier -->
+        <div class="space-y-1.5">
+          <div class="flex justify-between text-xs">
+            <label for="input-fourier" class="font-medium text-stone-200">Variación orgánica (Fourier)</label>
+            <span id="val-fourier" class="font-mono text-[#DAA520]">0 (Senoide pura)</span>
+          </div>
+          <input id="input-fourier" type="range" min="0" max="6" step="1" value="0" class="w-full" />
+        </div>
+      </div>
+
+      <!-- Transición de Curva entre Geometría y Capas/Anti-Aliasing -->
+      <div class="w-full px-3 py-0.5 pointer-events-none select-none">
+        <svg class="w-full h-4 block" viewBox="0 0 600 30" preserveAspectRatio="none" shape-rendering="geometricPrecision">
+          <path d="M0,15 C120,27 240,3 360,15 C480,27 540,7 600,15" fill="none" stroke="#DAA520" stroke-width="1.5" stroke-opacity="0.65" stroke-linecap="round" />
+          <path d="M0,18 C150,5 300,26 450,14 C525,8 565,21 600,18" fill="none" stroke="#51673A" stroke-width="1.3" stroke-opacity="0.8" stroke-linecap="round" />
+          <path d="M0,12 C110,22 280,4 430,19 C515,27 560,11 600,13" fill="none" stroke="#51673A" stroke-width="0.9" stroke-opacity="0.4" stroke-linecap="round" />
+        </svg>
+      </div>
+
+      <!-- Tarjeta 3: Capas, Trazo y Anti-Aliasing -->
+      <div class="bg-studio-panel border border-studio-border rounded-2xl p-5 space-y-4">
+        <h3 class="font-serif text-base font-bold uppercase text-white tracking-wider">Capas, Trazo & Anti-Aliasing</h3>
+
+        <div class="grid grid-cols-2 gap-4">
+          <!-- Capas -->
+          <div class="space-y-1.5">
+            <div class="flex justify-between text-xs">
+              <label for="input-layers" class="text-stone-200">Capas</label>
+              <span id="val-layers" class="font-mono text-[#DAA520]">3</span>
+            </div>
+            <input id="input-layers" type="range" min="1" max="6" step="1" value="3" class="w-full" />
+          </div>
+
+          <!-- Grosor base -->
+          <div class="space-y-1.5">
+            <div class="flex justify-between text-xs">
+              <label for="input-stroke" class="text-stone-200">Grosor base</label>
+              <span id="val-stroke" class="font-mono text-[#DAA520]">2.0 pt</span>
+            </div>
+            <input id="input-stroke" type="range" min="0.6" max="3.5" step="0.1" value="2.0" class="w-full" />
+          </div>
+        </div>
+
+        <!-- Fase Áurea y Pendiente Transversal -->
+        <div class="grid grid-cols-2 gap-4">
+          <div class="space-y-1.5">
+            <div class="flex justify-between text-xs">
+              <label for="input-phase" class="text-stone-200">Fase áurea</label>
+              <span id="val-phase" class="font-mono text-[#DAA520]">137.5°</span>
+            </div>
+            <input id="input-phase" type="range" min="0" max="360" step="2.5" value="137.5" class="w-full" />
+          </div>
+
+          <div class="space-y-1.5">
+            <div class="flex justify-between text-xs">
+              <label for="input-tilt" class="text-stone-200">Transversal</label>
+              <span id="val-tilt" class="font-mono text-[#DAA520]">0°</span>
+            </div>
+            <input id="input-tilt" type="range" min="-35" max="35" step="1" value="0" class="w-full" />
+          </div>
+        </div>
+
+        <!-- Separación vertical entre capas -->
+        <div class="space-y-1.5">
+          <div class="flex justify-between text-xs">
+            <label for="input-spread" class="text-stone-200">Separación entre capas</label>
+            <span id="val-spread" class="font-mono text-[#DAA520]">65%</span>
+          </div>
+          <input id="input-spread" type="range" min="0" max="140" step="5" value="65" class="w-full" />
+        </div>
+
+        <!-- Suavizado Vectorial y Supermuestreo PNG (SSAA) -->
+        <div class="pt-3 border-t border-studio-border space-y-3">
+          <div class="flex items-center justify-between">
+            <span class="text-xs font-medium text-stone-200">Curva Vectorial</span>
+            <div class="inline-flex rounded-lg bg-[#141711] p-0.5 border border-studio-border">
+              <button type="button" id="aa-mode-bezier" class="px-2.5 py-1 rounded-md text-[11px] font-medium bg-[#51673A]/45 text-[#DAA520] border border-[#DAA520]/40 transition cursor-pointer">
+                Bézier Catmull-Rom
+              </button>
+              <button type="button" id="aa-mode-poly" class="px-2.5 py-1 rounded-md text-[11px] font-medium text-stone-400 hover:text-white transition cursor-pointer">
+                Polilínea
+              </button>
+            </div>
+          </div>
+
+          <div class="flex items-center justify-between">
+            <span class="text-xs font-medium text-stone-200">Supermuestreo PNG</span>
+            <div class="inline-flex rounded-lg bg-[#141711] p-0.5 border border-studio-border">
+              <button type="button" data-ssaa="1" class="ssaa-btn px-2.5 py-1 rounded-md text-[11px] font-mono text-stone-400 hover:text-white transition cursor-pointer">1x</button>
+              <button type="button" data-ssaa="2" class="ssaa-btn px-2.5 py-1 rounded-md text-[11px] font-mono text-stone-400 hover:text-white transition cursor-pointer">2x</button>
+              <button type="button" data-ssaa="4" class="ssaa-btn px-2.5 py-1 rounded-md text-[11px] font-mono bg-[#51673A]/45 text-[#DAA520] border border-[#DAA520]/40 transition cursor-pointer">4x SSAA</button>
+            </div>
+          </div>
+        </div>
+      </div>
+
+    </aside>
+  </main>
+
+  <!-- Transición de Curva y Pie de Página Laurel Agencia 360° -->
+  <footer class="mt-6 bg-studio-panel/95 text-stone-400">
+    <div class="w-full overflow-hidden leading-none pointer-events-none select-none bg-studio-bg">
+      <svg class="w-[104%] -ml-[2%] h-5 sm:h-6 block section-wave-flow" viewBox="0 0 1440 44" preserveAspectRatio="none" shape-rendering="geometricPrecision">
+        <path d="M0,26 C260,8 520,38 780,20 C1040,4 1260,30 1440,18 L1440,44 L0,44 Z" fill="#25291E" />
+        <path d="M0,26 C260,8 520,38 780,20 C1040,4 1260,30 1440,18" fill="none" stroke="#DAA520" stroke-width="1.5" stroke-opacity="0.65" stroke-linecap="round" />
+        <path d="M0,20 C280,34 540,6 800,24 C1060,38 1260,12 1440,24" fill="none" stroke="#51673A" stroke-width="1.2" stroke-opacity="0.7" stroke-linecap="round" />
+      </svg>
+    </div>
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 py-4 flex flex-wrap items-center justify-between gap-2 text-xs">
+      <span class="font-serif text-sm text-stone-200">Laurel Agencia 360° · Estudio Paramétrico de Ondas</span>
+      <span class="font-mono text-[11px] text-[#DAA520]/85">EB Garamond · Montserrat · Verde Oliva #51673A & Dorado #DAA520</span>
+    </div>
+  </footer>
+
+  <!-- Toast de Notificación -->
+  <div id="toast" class="fixed bottom-5 right-5 z-50 translate-y-20 opacity-0 pointer-events-none transition-all duration-300 bg-[#25291E] border border-[#DAA520]/50 text-[#DAA520] px-4 py-2.5 rounded-xl shadow-2xl text-xs font-medium flex items-center gap-2">
+    <span class="w-2 h-2 rounded-full bg-[#DAA520]"></span>
+    <span id="toast-msg">SVG copiado al portapapeles</span>
+  </div>
+
+  <script>
+    (function () {
+      const PHI = (1 + Math.sqrt(5)) / 2;
+      const FIBONACCI = [1, 1, 2, 3, 5, 8];
+
+      // Estado central paramétrico (inicia con Verde Oliva de Laurel Agencia 360°)
+      const state = {
+        color: '#51673A',
+        color2: '#DAA520',
+        color3: '#31081F',
+        multiColor: false,
+        brandLabel: 'Laurel · Verde Oliva',
+        cycles: 1.5,
+        amplitudePct: 12,
+        freqMult: 1.0,
+        freqMode: 'fibonacci', // 'fibonacci' | 'harmonic' | 'logarithmic'
+        fourierTerms: 0,
+        layers: 3,
+        baseStrokePt: 2.0,
+        phaseStepDeg: 137.5,
+        tiltDeg: 0,
+        spreadPct: 65,
+        heightIn: 0.6,
+        widthIn: 6.5,
+        pngDpi: 300,
+        curveMode: 'bezier',
+        ssaaFactor: 4,
+        darkBg: false,
+        showGrid: false,
+        editorialView: true,
+        loupeActive: false
+      };
+
+      const PRESETS = {
+        seccion: { layers: 3, heightIn: 0.6, cycles: 1.5, amplitudePct: 12, freqMult: 1.0, freqMode: 'fibonacci', fourierTerms: 0, baseStrokePt: 2.0, phaseStepDeg: 137.5, tiltDeg: 0, spreadPct: 65 },
+        principal: { layers: 4, heightIn: 0.9, cycles: 1.75, amplitudePct: 13, freqMult: 1.0, freqMode: 'fibonacci', fourierTerms: 1, baseStrokePt: 2.1, phaseStepDeg: 137.5, tiltDeg: 0, spreadPct: 75 },
+        portada: { layers: 5, heightIn: 1.4, cycles: 2.0, amplitudePct: 14, freqMult: 1.0, freqMode: 'fibonacci', fourierTerms: 2, baseStrokePt: 2.2, phaseStepDeg: 137.5, tiltDeg: 0, spreadPct: 85 },
+        transversal: { layers: 5, heightIn: 1.6, cycles: 1.5, amplitudePct: 14, freqMult: 1.0, freqMode: 'fibonacci', fourierTerms: 2, baseStrokePt: 2.2, phaseStepDeg: 137.5, tiltDeg: -16, spreadPct: 90 },
+        footer: { layers: 2, heightIn: 0.4, cycles: 1.25, amplitudePct: 10, freqMult: 1.0, freqMode: 'fibonacci', fourierTerms: 0, baseStrokePt: 1.6, phaseStepDeg: 137.5, tiltDeg: 0, spreadPct: 50 },
+        logaritmica: { layers: 3, heightIn: 0.75, cycles: 2.5, amplitudePct: 14, freqMult: 1.2, freqMode: 'logarithmic', fourierTerms: 1, baseStrokePt: 2.0, phaseStepDeg: 137.5, tiltDeg: 0, spreadPct: 70 }
+      };
+
+      // Referencias del DOM
+      const canvasStage = document.getElementById('canvas-stage');
+      const editorialPage = document.getElementById('editorial-page');
+      const editorialTopText = document.getElementById('editorial-top-text');
+      const editorialBottomText = document.getElementById('editorial-bottom-text');
+      const svgMount = document.getElementById('svg-mount');
+      const loupeSvgMount = document.getElementById('loupe-svg-mount');
+      const aaLoupe = document.getElementById('aa-loupe');
+      const svgCodePreview = document.getElementById('svg-code-preview');
+      const hudDimensions = document.getElementById('hud-dimensions');
+      const hudAaBadge = document.getElementById('hud-aa-badge');
+      const layerSummary = document.getElementById('layer-summary');
+      const amplitudeBadge = document.getElementById('amplitude-badge');
+      const toggleLoupeBtn = document.getElementById('toggle-loupe');
+      const toggleBgBtn = document.getElementById('toggle-bg');
+      const toggleGridBtn = document.getElementById('toggle-grid');
+      const toggleEditorialBtn = document.getElementById('toggle-editorial');
+      const toast = document.getElementById('toast');
+      const toastMsg = document.getElementById('toast-msg');
+
+      let toastTimer = null;
+      function showToast(message) {
+        if (!toast || !toastMsg) return;
+        toastMsg.textContent = message;
+        toast.classList.remove('translate-y-20', 'opacity-0');
+        toast.classList.add('translate-y-0', 'opacity-100');
+        if (toastTimer) clearTimeout(toastTimer);
+        toastTimer = setTimeout(() => {
+          toast.classList.add('translate-y-20', 'opacity-0');
+          toast.classList.remove('translate-y-0', 'opacity-100');
+        }, 2600);
+      }
+
+      // Determina si un color hexadecimal es claro (luminancia relativa > 0.52)
+      function isLightColor(hex) {
+        const clean = hex.replace('#', '');
+        if (clean.length !== 6) return false;
+        const r = parseInt(clean.substring(0, 2), 16) / 255;
+        const g = parseInt(clean.substring(2, 4), 16) / 255;
+        const b = parseInt(clean.substring(4, 6), 16) / 255;
+        const lum = 0.2126 * r + 0.7152 * g + 0.0722 * b;
+        return lum > 0.52;
+      }
+
+      // Convierte puntos en spline cúbico Bézier Catmull-Rom continuo
+      function pointsToCatmullRomPath(pts) {
+        if (!pts.length) return '';
+        if (pts.length === 1) return `M ${pts[0].x.toFixed(2)} ${pts[0].y.toFixed(2)}`;
+        let d = `M ${pts[0].x.toFixed(2)} ${pts[0].y.toFixed(2)}`;
+        for (let i = 0; i < pts.length - 1; i++) {
+          const p0 = pts[i === 0 ? i : i - 1];
+          const p1 = pts[i];
+          const p2 = pts[i + 1];
+          const p3 = pts[i + 2 < pts.length ? i + 2 : i + 1];
+
+          const cp1x = p1.x + (p2.x - p0.x) / 6;
+          const cp1y = p1.y + (p2.y - p0.y) / 6;
+          const cp2x = p2.x - (p3.x - p1.x) / 6;
+          const cp2y = p2.y - (p3.y - p1.y) / 6;
+
+          d += ` C ${cp1x.toFixed(2)} ${cp1y.toFixed(2)}, ${cp2x.toFixed(2)} ${cp2y.toFixed(2)}, ${p2.x.toFixed(2)} ${p2.y.toFixed(2)}`;
+        }
+        return d;
+      }
+
+      function pointsToPolylinePath(pts) {
+        if (!pts.length) return '';
+        return pts.map((p, idx) => `${idx === 0 ? 'M' : 'L'} ${p.x.toFixed(2)} ${p.y.toFixed(2)}`).join(' ');
+      }
+
+      // Construye el SVG paramétrico completo
+      function buildSVGString() {
+        const vbW = 1000;
+        const vbH = Math.max(80, Math.round((state.heightIn / state.widthIn) * 1000));
+        const midY = vbH / 2;
+        const maxAmpPx = (state.amplitudePct / 100) * (vbH * 0.5);
+        const phaseStepRad = (state.phaseStepDeg * Math.PI) / 180;
+        const tiltRad = (state.tiltDeg * Math.PI) / 180;
+        const tiltOffsetTotal = Math.tan(tiltRad) * (vbW * 0.14);
+        const spreadNorm = state.spreadPct / 100;
+        const samples = state.curveMode === 'bezier' ? 160 : 420;
+        const freqsUsed = [];
+        const paths = [];
+
+        for (let i = 0; i < state.layers; i++) {
+          const baseF = state.freqMode === 'fibonacci'
+            ? FIBONACCI[i % FIBONACCI.length]
+            : (i + 1);
+          const effFreq = Number((baseF * state.freqMult).toFixed(2));
+          freqsUsed.push(effFreq);
+
+          const scaleFactor = Math.pow(PHI, -i);
+          const layerAmp = maxAmpPx * scaleFactor;
+          const phase = i * phaseStepRad;
+          const strokePx = Math.max(0.75, state.baseStrokePt * 1.45 * scaleFactor);
+          const opacity = Math.max(0.22, Number((1.0 - i * 0.18).toFixed(2)));
+          const layerOffset = (i - (state.layers - 1) / 2) * (maxAmpPx * 0.65 * spreadNorm);
+
+          const rawVals = [];
+          let maxAbs = 0;
+
+          for (let s = 0; s <= samples; s++) {
+            const t = s / samples;
+            const u = state.freqMode === 'logarithmic'
+              ? Math.log(1 + t * (Math.E * Math.E - 1)) / 2
+              : t;
+            const theta = u * 2 * Math.PI * state.cycles;
+            let val = Math.sin(effFreq * theta + phase);
+
+            for (let k = 2; k <= state.fourierTerms + 1; k++) {
+              val += (1 / Math.pow(k, 1.8)) * Math.sin(k * effFreq * theta + k * phase);
+            }
+
+            rawVals.push(val);
+            if (Math.abs(val) > maxAbs) maxAbs = Math.abs(val);
+          }
+
+          const normFactor = maxAbs > 0 ? 1 / maxAbs : 1;
+          const pts = [];
+
+          for (let s = 0; s <= samples; s++) {
+            const t = s / samples;
+            const x = t * vbW;
+            const tiltY = (0.5 - t) * tiltOffsetTotal;
+            const y = midY + tiltY + layerOffset + rawVals[s] * normFactor * layerAmp;
+            pts.push({ x, y });
+          }
+
+          const d = state.curveMode === 'bezier'
+            ? pointsToCatmullRomPath(pts)
+            : pointsToPolylinePath(pts);
+
+          const layerPalette = [state.color, state.color2, state.color3];
+          const strokeColor = state.multiColor
+            ? layerPalette[i % layerPalette.length]
+            : state.color;
+
+          paths.push(
+            `  <path d="${d}" fill="none" stroke="${strokeColor}" stroke-width="${strokePx.toFixed(2)}" stroke-opacity="${opacity}" stroke-linecap="round" stroke-linejoin="round" />`
+          );
+        }
+
+        const svgMarkup = [
+          `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${vbW} ${vbH}" width="100%" height="100%" preserveAspectRatio="none" shape-rendering="geometricPrecision">`,
+          ...paths,
+          `</svg>`
+        ].join('\n');
+
+        return { svgMarkup, freqsUsed };
+      }
+
+      // Aplica el tema claro/oscuro y el modo sólido/cuadrícula sobre el lienzo
+      function applyCanvasTheme(isAuto) {
+        const suffix = isAuto ? ' (Auto)' : '';
+        if (state.darkBg) {
+          if (canvasStage) {
+            canvasStage.classList.remove('checkerboard-light', 'bg-solid-light', 'checkerboard-dark', 'bg-solid-dark');
+            canvasStage.classList.add(state.showGrid ? 'checkerboard-dark' : 'bg-solid-dark');
+          }
+          if (editorialPage) {
+            editorialPage.classList.remove('bg-white', 'border-stone-200/90', 'bg-transparent', 'border-dashed');
+            if (state.showGrid) {
+              editorialPage.classList.add('bg-transparent', 'border-stone-700', 'border-dashed');
+            } else {
+              editorialPage.classList.add('bg-[#0d100c]', 'border-stone-700');
+            }
+          }
+          const h = document.getElementById('editorial-heading');
+          const b1 = document.getElementById('editorial-body-1');
+          const b2 = document.getElementById('editorial-body-2');
+          const k1 = document.getElementById('editorial-kicker-1');
+          const k2 = document.getElementById('editorial-kicker-2');
+          if (h) { h.classList.remove('text-[#25291E]'); h.classList.add('text-stone-100'); }
+          if (b1) { b1.classList.remove('text-stone-600'); b1.classList.add('text-stone-300'); }
+          if (b2) { b2.classList.remove('text-stone-600'); b2.classList.add('text-stone-300'); }
+          if (k1) { k1.classList.remove('text-[#51673A]'); k1.classList.add('text-[#DAA520]'); }
+          if (k2) { k2.classList.remove('text-[#51673A]'); k2.classList.add('text-[#DAA520]'); }
+          if (aaLoupe) {
+            aaLoupe.classList.remove('bg-white');
+            aaLoupe.classList.add('bg-[#0d100c]');
+          }
+          if (toggleBgBtn) toggleBgBtn.textContent = `Fondo: Negro${suffix}`;
+        } else {
+          if (canvasStage) {
+            canvasStage.classList.remove('checkerboard-dark', 'bg-solid-dark', 'checkerboard-light', 'bg-solid-light');
+            canvasStage.classList.add(state.showGrid ? 'checkerboard-light' : 'bg-solid-light');
+          }
+          if (editorialPage) {
+            editorialPage.classList.remove('bg-[#0d100c]', 'border-stone-700', 'bg-transparent', 'border-dashed');
+            if (state.showGrid) {
+              editorialPage.classList.add('bg-transparent', 'border-stone-300', 'border-dashed');
+            } else {
+              editorialPage.classList.add('bg-white', 'border-stone-200/90');
+            }
+          }
+          const h = document.getElementById('editorial-heading');
+          const b1 = document.getElementById('editorial-body-1');
+          const b2 = document.getElementById('editorial-body-2');
+          const k1 = document.getElementById('editorial-kicker-1');
+          const k2 = document.getElementById('editorial-kicker-2');
+          if (h) { h.classList.remove('text-stone-100'); h.classList.add('text-[#25291E]'); }
+          if (b1) { b1.classList.remove('text-stone-300'); b1.classList.add('text-stone-600'); }
+          if (b2) { b2.classList.remove('text-stone-300'); b2.classList.add('text-stone-600'); }
+          if (k1) { k1.classList.remove('text-[#DAA520]'); k1.classList.add('text-[#51673A]'); }
+          if (k2) { k2.classList.remove('text-[#DAA520]'); k2.classList.add('text-[#51673A]'); }
+          if (aaLoupe) {
+            aaLoupe.classList.remove('bg-[#0d100c]');
+            aaLoupe.classList.add('bg-white');
+          }
+          if (toggleBgBtn) toggleBgBtn.textContent = `Fondo: Blanco${suffix}`;
+        }
+      }
+
+      // Sincroniza contraste automático según luminancia del color elegido
+      function syncBackgroundToColor(hex) {
+        state.darkBg = isLightColor(hex);
+        applyCanvasTheme(true);
+      }
+
+      // Actualiza la vista completa y controles
+      function render() {
+        const { svgMarkup, freqsUsed } = buildSVGString();
+        if (svgMount) {
+          svgMount.innerHTML = svgMarkup;
+          svgMount.style.height = `${Math.max(48, Math.round(state.heightIn * 96))}px`;
+        }
+        if (loupeSvgMount) {
+          loupeSvgMount.innerHTML = svgMarkup;
+        }
+        if (svgCodePreview) {
+          svgCodePreview.textContent = svgMarkup;
+        }
+
+        const pxW = Math.round(state.widthIn * state.pngDpi);
+        const pxH = Math.round(state.heightIn * state.pngDpi);
+        if (hudDimensions) {
+          hudDimensions.textContent = `${state.widthIn.toFixed(1)}" × ${state.heightIn.toFixed(2)}" (${pxW} × ${pxH} px @ ${state.pngDpi} DPI)`;
+        }
+        if (hudAaBadge) {
+          const curveTxt = state.curveMode === 'bezier' ? 'Bézier C1' : 'Polilínea';
+          const ssaaTxt = state.ssaaFactor > 1 ? `SSAA ${state.ssaaFactor}x` : '1x';
+          hudAaBadge.textContent = `${curveTxt} + ${ssaaTxt}`;
+        }
+        if (layerSummary) {
+          const curveName = state.curveMode === 'bezier' ? 'Bézier C1' : 'Polilínea';
+          layerSummary.textContent = `${state.layers} ${state.layers === 1 ? 'capa' : 'capas'} · ${curveName} · Frec. [${freqsUsed.join(', ')}]`;
+        }
+
+        const exportLabel = document.getElementById('btn-export-png-label');
+        if (exportLabel) {
+          exportLabel.textContent = `Descargar PNG (${pxW} × ${pxH} px)`;
+        }
+
+        if (amplitudeBadge) {
+          if (state.amplitudePct <= 15) {
+            amplitudeBadge.textContent = `Amplitud: ${state.amplitudePct}% del marco (Dentro del límite editorial ≤ 15%)`;
+            amplitudeBadge.className = 'mt-4 px-3 py-1 rounded-full text-[11px] font-mono bg-[#25291E] text-[#DAA520] border border-[#DAA520]/40 shadow';
+          } else {
+            amplitudeBadge.textContent = `Amplitud: ${state.amplitudePct}% del marco (Modo expresivo > 15%)`;
+            amplitudeBadge.className = 'mt-4 px-3 py-1 rounded-full text-[11px] font-mono bg-[#31081F] text-amber-200 border border-amber-400/50 shadow';
+          }
+        }
+      }
+
+      // Exportar PNG transparente con Supersampling (SSAA)
+      function exportTransparentPNG() {
+        const { svgMarkup } = buildSVGString();
+        const targetW = Math.round(state.widthIn * state.pngDpi);
+        const targetH = Math.round(state.heightIn * state.pngDpi);
+        const ssaa = state.ssaaFactor || 4;
+        const hiW = targetW * ssaa;
+        const hiH = targetH * ssaa;
+
+        const svgWithExplicitSize = svgMarkup
+          .replace('width="100%"', `width="${hiW}"`)
+          .replace('height="100%"', `height="${hiH}"`);
+
+        const svgBlob = new Blob([svgWithExplicitSize], { type: 'image/svg+xml;charset=utf-8' });
+        const url = URL.createObjectURL(svgBlob);
+        const img = new Image();
+
+        img.onload = () => {
+          let currentCanvas = document.createElement('canvas');
+          currentCanvas.width = hiW;
+          currentCanvas.height = hiH;
+          const hiCtx = currentCanvas.getContext('2d');
+          hiCtx.imageSmoothingEnabled = true;
+          hiCtx.imageSmoothingQuality = 'high';
+          hiCtx.drawImage(img, 0, 0, hiW, hiH);
+
+          // Reducción progresiva en pasos de 2x para evitar pérdida de píxeles sub-píxel en trazos finos
+          while (currentCanvas.width > targetW * 2) {
+            const nextW = Math.max(targetW, Math.round(currentCanvas.width / 2));
+            const nextH = Math.max(targetH, Math.round(currentCanvas.height / 2));
+            const stepCanvas = document.createElement('canvas');
+            stepCanvas.width = nextW;
+            stepCanvas.height = nextH;
+            const stepCtx = stepCanvas.getContext('2d');
+            stepCtx.imageSmoothingEnabled = true;
+            stepCtx.imageSmoothingQuality = 'high';
+            stepCtx.drawImage(currentCanvas, 0, 0, nextW, nextH);
+            currentCanvas = stepCanvas;
+          }
+
+          const outCanvas = document.createElement('canvas');
+          outCanvas.width = targetW;
+          outCanvas.height = targetH;
+          const outCtx = outCanvas.getContext('2d');
+          outCtx.imageSmoothingEnabled = true;
+          outCtx.imageSmoothingQuality = 'high';
+          outCtx.drawImage(currentCanvas, 0, 0, targetW, targetH);
+
+          URL.revokeObjectURL(url);
+
+          outCanvas.toBlob((pngBlob) => {
+            if (!pngBlob) return;
+            const pngUrl = URL.createObjectURL(pngBlob);
+            const a = document.createElement('a');
+            a.href = pngUrl;
+            a.download = `onda_organica_${targetW}x${targetH}_${state.pngDpi}dpi.png`;
+            document.body.appendChild(a);
+            a.click();
+            document.body.removeChild(a);
+            URL.revokeObjectURL(pngUrl);
+            showToast(`PNG transparente exportado (${targetW} × ${targetH} px)`);
+          }, 'image/png');
+        };
+
+        img.onerror = () => {
+          URL.revokeObjectURL(url);
+          showToast('Error al renderizar la imagen PNG');
+        };
+
+        img.src = url;
+      }
+
+      // Enlace de controles deslizantes
+      function bindSlider(inputId, valId, stateKey, formatter) {
+        const el = document.getElementById(inputId);
+        const valEl = document.getElementById(valId);
+        if (!el) return;
+        el.addEventListener('input', () => {
+          state[stateKey] = parseFloat(el.value);
+          if (valEl) valEl.textContent = formatter(state[stateKey]);
+          render();
+        });
+      }
+
+      bindSlider('input-cycles', 'val-cycles', 'cycles', (v) => `${v.toFixed(2).replace(/\.00$/, '')} ciclos`);
+      bindSlider('input-amplitude', 'val-amplitude', 'amplitudePct', (v) => `${v}%`);
+      bindSlider('input-freq-mult', 'val-freq-mult', 'freqMult', (v) => `${v.toFixed(1)}×`);
+      bindSlider('input-fourier', 'val-fourier', 'fourierTerms', (v) => v === 0 ? '0 (Senoide pura)' : `${v} ${v === 1 ? 'armónico' : 'armónicos'}`);
+      bindSlider('input-layers', 'val-layers', 'layers', (v) => `${v}`);
+      bindSlider('input-stroke', 'val-stroke', 'baseStrokePt', (v) => `${v.toFixed(1)} pt`);
+      bindSlider('input-phase', 'val-phase', 'phaseStepDeg', (v) => `${v}°`);
+      bindSlider('input-tilt', 'val-tilt', 'tiltDeg', (v) => `${v}°`);
+      bindSlider('input-spread', 'val-spread', 'spreadPct', (v) => `${v}%`);
+
+      // Gestión de color y paletas de marca
+      const inputColor = document.getElementById('input-color');
+      const inputHexText = document.getElementById('input-hex-text');
+      const colorHexLabel = document.getElementById('color-hex-label');
+      const colorPickerPreview = document.getElementById('color-picker-preview');
+      const activeBrandTag = document.getElementById('active-brand-tag');
+
+      function applyColor(hex, brandName) {
+        const normalized = hex.toUpperCase();
+        state.color = normalized;
+        state.brandLabel = brandName || 'Color Personalizado';
+
+        if (inputColor) inputColor.value = normalized;
+        if (inputHexText) inputHexText.value = normalized;
+        if (colorHexLabel) colorHexLabel.textContent = normalized;
+        if (colorPickerPreview) colorPickerPreview.style.backgroundColor = normalized;
+        if (activeBrandTag) activeBrandTag.textContent = state.brandLabel;
+
+        document.querySelectorAll('.swatch-btn').forEach((btn) => {
+          const isSelected = btn.dataset.color.toUpperCase() === normalized;
+          btn.classList.toggle('border-[#DAA520]', isSelected);
+          btn.classList.toggle('border-transparent', !isSelected);
+        });
+
+        syncBackgroundToColor(normalized);
+        render();
+      }
+
+      document.querySelectorAll('.swatch-btn').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          applyColor(btn.dataset.color, btn.dataset.brand);
+        });
+      });
+
+      if (inputColor) {
+        inputColor.addEventListener('input', () => {
+          applyColor(inputColor.value, 'Color Personalizado');
+        });
+      }
+
+      if (inputHexText) {
+        inputHexText.addEventListener('input', () => {
+          const raw = inputHexText.value.trim();
+          const candidate = raw.startsWith('#') ? raw : `#${raw}`;
+          if (/^#[0-9A-Fa-f]{6}$/.test(candidate)) {
+            applyColor(candidate, 'Color Personalizado');
+          }
+        });
+      }
+
+      // Combinación de colores en capas / armónicos
+      const toggleMultiColorBtn = document.getElementById('toggle-multicolor');
+      const multiColorControls = document.getElementById('multicolor-controls');
+      const inputColor2 = document.getElementById('input-color-2');
+      const inputColor3 = document.getElementById('input-color-3');
+      const colorPreview2 = document.getElementById('color-preview-2');
+      const colorPreview3 = document.getElementById('color-preview-3');
+      const hexLabel2 = document.getElementById('hex-label-2');
+      const hexLabel3 = document.getElementById('hex-label-3');
+
+      function setMultiColor(enabled) {
+        state.multiColor = enabled;
+        if (multiColorControls) multiColorControls.classList.toggle('hidden', !enabled);
+        if (toggleMultiColorBtn) {
+          toggleMultiColorBtn.textContent = enabled ? 'Combinado: On' : 'Monocromo';
+          toggleMultiColorBtn.className = enabled
+            ? 'px-2.5 py-1 rounded-lg text-[10px] font-mono bg-[#51673A]/45 text-[#DAA520] border border-[#DAA520]/40 transition cursor-pointer'
+            : 'px-2.5 py-1 rounded-lg text-[10px] font-mono bg-[#181b14] text-stone-400 border border-studio-border hover:text-white transition cursor-pointer';
+        }
+        render();
+      }
+
+      if (toggleMultiColorBtn) {
+        toggleMultiColorBtn.addEventListener('click', () => {
+          setMultiColor(!state.multiColor);
+        });
+      }
+
+      if (inputColor2) {
+        inputColor2.addEventListener('input', () => {
+          state.color2 = inputColor2.value.toUpperCase();
+          if (colorPreview2) colorPreview2.style.backgroundColor = state.color2;
+          if (hexLabel2) hexLabel2.textContent = state.color2;
+          render();
+        });
+      }
+
+      if (inputColor3) {
+        inputColor3.addEventListener('input', () => {
+          state.color3 = inputColor3.value.toUpperCase();
+          if (colorPreview3) colorPreview3.style.backgroundColor = state.color3;
+          if (hexLabel3) hexLabel3.textContent = state.color3;
+          render();
+        });
+      }
+
+      document.querySelectorAll('.combo-btn').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          const [c1, c2, c3] = btn.dataset.combo.split(',');
+          if (c2) {
+            state.color2 = c2.toUpperCase();
+            if (inputColor2) inputColor2.value = state.color2;
+            if (colorPreview2) colorPreview2.style.backgroundColor = state.color2;
+            if (hexLabel2) hexLabel2.textContent = state.color2;
+          }
+          if (c3) {
+            state.color3 = c3.toUpperCase();
+            if (inputColor3) inputColor3.value = state.color3;
+            if (colorPreview3) colorPreview3.style.backgroundColor = state.color3;
+            if (hexLabel3) hexLabel3.textContent = state.color3;
+          }
+          if (c1) applyColor(c1, btn.dataset.comboName);
+          setMultiColor(true);
+        });
+      });
+
+      // Modo de frecuencia (Fibonacci vs Armónica vs Logarítmica)
+      const modeFibBtn = document.getElementById('mode-fibonacci');
+      const modeHarmBtn = document.getElementById('mode-harmonic');
+      const modeLogBtn = document.getElementById('mode-logarithmic');
+
+      function setFreqMode(mode) {
+        state.freqMode = mode;
+        const activeCls = 'freq-mode-btn py-1.5 px-2 rounded-xl text-[11px] font-medium bg-[#51673A]/45 text-[#DAA520] border border-[#DAA520]/40 transition cursor-pointer';
+        const inactiveCls = 'freq-mode-btn py-1.5 px-2 rounded-xl text-[11px] font-medium bg-[#181b14] text-stone-400 border border-studio-border hover:text-stone-200 transition cursor-pointer';
+        if (modeFibBtn) modeFibBtn.className = mode === 'fibonacci' ? activeCls : inactiveCls;
+        if (modeHarmBtn) modeHarmBtn.className = mode === 'harmonic' ? activeCls : inactiveCls;
+        if (modeLogBtn) modeLogBtn.className = mode === 'logarithmic' ? activeCls : inactiveCls;
+        render();
+      }
+
+      if (modeFibBtn) modeFibBtn.addEventListener('click', () => setFreqMode('fibonacci'));
+      if (modeHarmBtn) modeHarmBtn.addEventListener('click', () => setFreqMode('harmonic'));
+      if (modeLogBtn) modeLogBtn.addEventListener('click', () => setFreqMode('logarithmic'));
+
+      // Modo de curva vectorial (Bézier Catmull-Rom vs Polilínea)
+      const aaBezierBtn = document.getElementById('aa-mode-bezier');
+      const aaPolyBtn = document.getElementById('aa-mode-poly');
+
+      function setCurveMode(mode) {
+        state.curveMode = mode;
+        if (aaBezierBtn && aaPolyBtn) {
+          if (mode === 'bezier') {
+            aaBezierBtn.className = 'px-2.5 py-1 rounded-md text-[11px] font-medium bg-[#51673A]/45 text-[#DAA520] border border-[#DAA520]/40 transition cursor-pointer';
+            aaPolyBtn.className = 'px-2.5 py-1 rounded-md text-[11px] font-medium text-stone-400 hover:text-white transition cursor-pointer';
+          } else {
+            aaPolyBtn.className = 'px-2.5 py-1 rounded-md text-[11px] font-medium bg-[#51673A]/45 text-[#DAA520] border border-[#DAA520]/40 transition cursor-pointer';
+            aaBezierBtn.className = 'px-2.5 py-1 rounded-md text-[11px] font-medium text-stone-400 hover:text-white transition cursor-pointer';
+          }
+        }
+        render();
+      }
+
+      if (aaBezierBtn) aaBezierBtn.addEventListener('click', () => setCurveMode('bezier'));
+      if (aaPolyBtn) aaPolyBtn.addEventListener('click', () => setCurveMode('poly'));
+
+      // Supermuestreo SSAA (1x, 2x, 4x)
+      document.querySelectorAll('.ssaa-btn').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          state.ssaaFactor = parseInt(btn.dataset.ssaa, 10) || 4;
+          document.querySelectorAll('.ssaa-btn').forEach((b) => {
+            const active = b === btn;
+            b.className = active
+              ? 'ssaa-btn px-2.5 py-1 rounded-md text-[11px] font-mono bg-[#51673A]/45 text-[#DAA520] border border-[#DAA520]/40 transition cursor-pointer'
+              : 'ssaa-btn px-2.5 py-1 rounded-md text-[11px] font-mono text-stone-400 hover:text-white transition cursor-pointer';
+          });
+          render();
+        });
+      });
+
+      // Selector de resolución DPI para PNG
+      document.querySelectorAll('.png-dpi-btn').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          state.pngDpi = parseInt(btn.dataset.pngDpi, 10) || 300;
+          document.querySelectorAll('.png-dpi-btn').forEach((b) => {
+            const active = b === btn;
+            b.className = active
+              ? 'png-dpi-btn px-2.5 py-1 rounded-md text-[11px] font-mono bg-[#51673A]/45 text-[#DAA520] border border-[#DAA520]/40 transition cursor-pointer'
+              : 'png-dpi-btn px-2.5 py-1 rounded-md text-[11px] font-mono text-stone-400 hover:text-white transition cursor-pointer';
+          });
+          render();
+        });
+      });
+
+      // Presets editoriales
+      function syncSlidersToState() {
+        const pairs = [
+          ['input-cycles', 'val-cycles', state.cycles, (v) => `${v.toFixed(2).replace(/\.00$/, '')} ciclos`],
+          ['input-amplitude', 'val-amplitude', state.amplitudePct, (v) => `${v}%`],
+          ['input-freq-mult', 'val-freq-mult', state.freqMult, (v) => `${v.toFixed(1)}×`],
+          ['input-fourier', 'val-fourier', state.fourierTerms, (v) => v === 0 ? '0 (Senoide pura)' : `${v} ${v === 1 ? 'armónico' : 'armónicos'}`],
+          ['input-layers', 'val-layers', state.layers, (v) => `${v}`],
+          ['input-stroke', 'val-stroke', state.baseStrokePt, (v) => `${v.toFixed(1)} pt`],
+          ['input-phase', 'val-phase', state.phaseStepDeg, (v) => `${v}°`],
+          ['input-tilt', 'val-tilt', state.tiltDeg, (v) => `${v}°`],
+          ['input-spread', 'val-spread', state.spreadPct, (v) => `${v}%`]
+        ];
+        pairs.forEach(([inId, valId, val, fmt]) => {
+          const inp = document.getElementById(inId);
+          const vEl = document.getElementById(valId);
+          if (inp) inp.value = val;
+          if (vEl) vEl.textContent = fmt(val);
+        });
+      }
+
+      document.querySelectorAll('.preset-btn').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          const key = btn.dataset.preset;
+          const preset = PRESETS[key];
+          if (!preset) return;
+          Object.assign(state, preset);
+
+          document.querySelectorAll('.preset-btn').forEach((b) => {
+            const active = b === btn;
+            b.className = active
+              ? 'preset-btn px-3 py-1.5 rounded-xl text-xs font-medium bg-[#51673A]/45 text-[#DAA520] border border-[#DAA520]/45 transition cursor-pointer'
+              : 'preset-btn px-3 py-1.5 rounded-xl text-xs font-medium bg-[#1a1e15] hover:bg-[#313828] text-stone-300 border border-studio-border transition cursor-pointer';
+          });
+
+          setFreqMode(state.freqMode);
+          syncSlidersToState();
+          render();
+          showToast(`Preset "${btn.textContent.trim()}" aplicado`);
+        });
+      });
+
+      // Alternancia manual de fondo
+      if (toggleBgBtn) {
+        toggleBgBtn.addEventListener('click', () => {
+          state.darkBg = !state.darkBg;
+          applyCanvasTheme(false);
+        });
+      }
+
+      // Alternancia de cuadrícula de transparencia
+      if (toggleGridBtn) {
+        toggleGridBtn.addEventListener('click', () => {
+          state.showGrid = !state.showGrid;
+          toggleGridBtn.textContent = state.showGrid ? 'Cuadrícula: On' : 'Cuadrícula: Off';
+          toggleGridBtn.classList.toggle('border-[#DAA520]', state.showGrid);
+          toggleGridBtn.classList.toggle('text-[#DAA520]', state.showGrid);
+          applyCanvasTheme(false);
+        });
+      }
+
+      // Alternancia de vista editorial vs solo onda
+      if (toggleEditorialBtn) {
+        toggleEditorialBtn.addEventListener('click', () => {
+          state.editorialView = !state.editorialView;
+          if (editorialTopText) editorialTopText.classList.toggle('hidden', !state.editorialView);
+          if (editorialBottomText) editorialBottomText.classList.toggle('hidden', !state.editorialView);
+          toggleEditorialBtn.textContent = state.editorialView ? 'Vista Editorial: Activa' : 'Vista Editorial: Solo Onda';
+        });
+      }
+
+      // Lupa de inspección 300%
+      if (toggleLoupeBtn && canvasStage && aaLoupe) {
+        toggleLoupeBtn.addEventListener('click', () => {
+          state.loupeActive = !state.loupeActive;
+          toggleLoupeBtn.classList.toggle('border-[#DAA520]', state.loupeActive);
+          toggleLoupeBtn.classList.toggle('text-[#DAA520]', state.loupeActive);
+          if (!state.loupeActive) aaLoupe.classList.add('hidden');
+        });
+
+        canvasStage.addEventListener('mousemove', (e) => {
+          if (!state.loupeActive) return;
+          const stageRect = canvasStage.getBoundingClientRect();
+          const x = e.clientX - stageRect.left;
+          const y = e.clientY - stageRect.top;
+
+          aaLoupe.classList.remove('hidden');
+          aaLoupe.style.left = `${Math.max(8, Math.min(stageRect.width - 184, x - 88))}px`;
+          aaLoupe.style.top = `${Math.max(8, Math.min(stageRect.height - 184, y - 88))}px`;
+
+          if (svgMount && loupeSvgMount) {
+            const svgRect = svgMount.getBoundingClientRect();
+            const relX = (e.clientX - svgRect.left) / Math.max(1, svgRect.width);
+            const relY = (e.clientY - svgRect.top) / Math.max(1, svgRect.height);
+            loupeSvgMount.style.transform = `scale(3) translate(${(0.5 - relX) * 66}%, ${(0.5 - relY) * 66}%)`;
+          }
+        });
+
+        canvasStage.addEventListener('mouseleave', () => {
+          if (aaLoupe) aaLoupe.classList.add('hidden');
+        });
+      }
+
+      // Botones de copiar y descargar SVG / PNG
+      const btnCopySvg = document.getElementById('btn-copy-svg');
+      if (btnCopySvg) {
+        btnCopySvg.addEventListener('click', () => {
+          const { svgMarkup } = buildSVGString();
+          const tempArea = document.createElement('textarea');
+          tempArea.value = svgMarkup;
+          document.body.appendChild(tempArea);
+          tempArea.select();
+          try {
+            document.execCommand('copy');
+            showToast('Código SVG copiado al portapapeles');
+          } catch (_) {
+            showToast('No se pudo copiar automáticamente');
+          }
+          document.body.removeChild(tempArea);
+        });
+      }
+
+      const btnDownloadSvg = document.getElementById('btn-download-svg');
+      if (btnDownloadSvg) {
+        btnDownloadSvg.addEventListener('click', () => {
+          const { svgMarkup } = buildSVGString();
+          const blob = new Blob([svgMarkup], { type: 'image/svg+xml;charset=utf-8' });
+          const url = URL.createObjectURL(blob);
+          const a = document.createElement('a');
+          a.href = url;
+          a.download = `onda_organica_${state.layers}capas.svg`;
+          document.body.appendChild(a);
+          a.click();
+          document.body.removeChild(a);
+          URL.revokeObjectURL(url);
+          showToast('Archivo .SVG descargado');
+        });
+      }
+
+      const btnDownloadPng = document.getElementById('btn-download-png');
+      const btnExportPngPanel = document.getElementById('btn-export-png-panel');
+      if (btnDownloadPng) btnDownloadPng.addEventListener('click', exportTransparentPNG);
+      if (btnExportPngPanel) btnExportPngPanel.addEventListener('click', exportTransparentPNG);
+
+      // Render inicial
+      syncBackgroundToColor(state.color);
+      render();
+    })();
+  </script>
+</body>
+</html>
