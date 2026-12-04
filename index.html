@@ -680,7 +680,7 @@
     </aside>
   </main>
 
-  <!-- Transición de Curva y Pie de Página Verdes y dorados -->
+  <!-- Pie de página -->
   <footer class="mt-6 bg-studio-panel/95 text-stone-400">
     <div class="w-full overflow-hidden leading-none pointer-events-none select-none bg-studio-bg">
       <svg class="w-[104%] -ml-[2%] h-5 sm:h-6 block section-wave-flow" viewBox="0 0 1440 44" preserveAspectRatio="none" shape-rendering="geometricPrecision">
@@ -690,7 +690,7 @@
       </svg>
     </div>
     <div class="max-w-7xl mx-auto px-4 sm:px-6 py-4 flex flex-wrap items-center justify-between gap-2 text-xs">
-      <span class="font-serif text-sm text-stone-200">Verdes y dorados · Estudio Paramétrico de Ondas</span>
+      <span class="font-serif text-sm text-stone-200">Generador de Ondas Orgánicas</span>
       <span class="font-mono text-[11px] text-[#DAA520]/85">Herramienta de diseño y exportación</span>
     </div>
   </footer>
@@ -706,7 +706,7 @@
       const PHI = (1 + Math.sqrt(5)) / 2;
       const FIBONACCI = [1, 1, 2, 3, 5, 8];
 
-      // Estado central paramétrico (inicia con Verde Oliva de Verdes y dorados)
+      // Estado inicial del generador
       const state = {
         color: '#51673A',
         color2: '#DAA520',
@@ -982,13 +982,12 @@
           hudDimensions.textContent = `${state.widthIn.toFixed(1)}" × ${state.heightIn.toFixed(2)}" (${pxW} × ${pxH} px @ ${state.pngDpi} DPI)`;
         }
         if (hudAaBadge) {
-          const curveTxt = state.curveMode === 'bezier' ? 'Bézier C1' : 'Línea por segmentos';
-          const ssaaTxt = state.ssaaFactor > 1 ? `SSAA ${state.ssaaFactor}x` : '1x';
-          hudAaBadge.textContent = `${curveTxt} + ${ssaaTxt}`;
+          const curveTxt = state.curveMode === 'bezier' ? 'Curva suavizada' : 'Línea por segmentos';
+          hudAaBadge.textContent = curveTxt;
         }
         if (layerSummary) {
-          const curveName = state.curveMode === 'bezier' ? 'Bézier C1' : 'Línea por segmentos';
-          layerSummary.textContent = `${state.layers} ${state.layers === 1 ? 'capa' : 'capas'} · ${curveName} · Frec. [${freqsUsed.join(', ')}]`;
+          const curveName = state.curveMode === 'bezier' ? 'Curva suavizada' : 'Línea por segmentos';
+          layerSummary.textContent = `${state.layers} ${state.layers === 1 ? 'capa' : 'capas'} · ${curveName}`;
         }
 
         const exportLabel = document.getElementById('btn-export-png-label');
