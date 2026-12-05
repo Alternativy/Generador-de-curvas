@@ -33,6 +33,15 @@
     };
   </script>
   <style>
+    /* Módulos de configuración desplegables */
+    .control-module-summary::-webkit-details-marker { display: none; }
+    .control-module-summary::marker { content: ""; }
+    .module-chevron { display: inline-block; font-size: 1.25rem; line-height: 1; transition: transform 180ms ease; }
+    .control-module[open] .module-chevron { transform: rotate(180deg); }
+    .control-module-summary:focus-visible { outline: 2px solid #DAA520; outline-offset: 5px; border-radius: 6px; }
+    .control-module-content { animation: moduleReveal 180ms ease-out; }
+    @keyframes moduleReveal { from { opacity: 0; transform: translateY(-4px); } to { opacity: 1; transform: translateY(0); } }
+
     /* Estilos personalizados para sliders y cuadrícula transparente */
     input[type="range"] {
       -webkit-appearance: none;
@@ -324,10 +333,12 @@
 
       <!-- Tarjeta de paletas de color -->
       <div class="bg-studio-panel border border-studio-border rounded-2xl p-5 space-y-4">
-        <div class="flex items-center justify-between">
-          <h3 class="font-serif text-base font-bold uppercase text-white tracking-wider">Paletas de color</h3>
-          <span id="color-hex-label" class="text-xs font-mono text-[#DAA520] bg-[#51673A]/35 border border-[#DAA520]/30 px-2 py-0.5 rounded-md">#51673A</span>
-        </div>
+      <details open class="control-module bg-studio-panel border border-studio-border rounded-2xl p-5">
+        <summary class="control-module-summary flex items-center justify-between gap-3 cursor-pointer list-none">
+          <span class="font-serif text-base font-bold uppercase text-white tracking-wider">Paletas de color</span>
+          <span class="flex items-center gap-3"><span id="color-hex-label" class="text-xs font-mono text-[#DAA520] bg-[#51673A]/35 border border-[#DAA520]/30 px-2 py-0.5 rounded-md">#51673A</span><span class="module-chevron text-[#DAA520]" aria-hidden="true">⌄</span></span>
+        </summary>
+        <div class="control-module-content pt-4 space-y-4">
 
         <!-- Grupo 1: Verdes y dorados -->
         <div class="space-y-1.5">
@@ -507,7 +518,8 @@
             </div>
           </div>
         </div>
-      </div>
+        </div>
+      </details>
 
       <!-- Transición de Curva entre Paletas y Forma de la onda -->
       <div class="w-full px-3 py-0.5 pointer-events-none select-none">
@@ -519,8 +531,12 @@
       </div>
 
       <!-- Tarjeta 2: Ciclos, Amplitud y Frecuencia -->
-      <div class="bg-studio-panel border border-studio-border rounded-2xl p-5 space-y-5">
-        <h3 class="font-serif text-base font-bold uppercase text-white tracking-wider">Forma de la onda</h3>
+      <details open class="control-module bg-studio-panel border border-studio-border rounded-2xl p-5">
+        <summary class="control-module-summary flex items-center justify-between gap-3 cursor-pointer list-none">
+          <span class="font-serif text-base font-bold uppercase text-white tracking-wider">Forma de la onda</span>
+          <span class="module-chevron text-[#DAA520]" aria-hidden="true">⌄</span>
+        </summary>
+        <div class="control-module-content pt-4 space-y-5">
         <div class="space-y-3 rounded-xl border border-studio-border/80 p-3">
           <div class="text-xs font-semibold text-stone-200">Dimensiones de salida</div>
           <div class="space-y-1.5">
@@ -589,7 +605,8 @@
           </div>
           <input id="input-fourier" type="range" min="0" max="6" step="1" value="0" class="w-full" />
         </div>
-      </div>
+        </div>
+      </details>
 
       <!-- Sección de interfaz -->
       <div class="w-full px-3 py-0.5 pointer-events-none select-none">
@@ -601,8 +618,12 @@
       </div>
 
       <!-- Sección de interfaz -->
-      <div class="bg-studio-panel border border-studio-border rounded-2xl p-5 space-y-4">
-        <h3 class="font-serif text-base font-bold uppercase text-white tracking-wider">Capas, Trazo & Anti-Aliasing</h3>
+      <details open class="control-module bg-studio-panel border border-studio-border rounded-2xl p-5">
+        <summary class="control-module-summary flex items-center justify-between gap-3 cursor-pointer list-none">
+          <span class="font-serif text-base font-bold uppercase text-white tracking-wider">Capas, trazo y calidad</span>
+          <span class="module-chevron text-[#DAA520]" aria-hidden="true">⌄</span>
+        </summary>
+        <div class="control-module-content pt-4 space-y-4">
 
         <div class="grid grid-cols-2 gap-4">
           <!-- Capas -->
@@ -675,7 +696,8 @@
             </div>
           </div>
         </div>
-      </div>
+        </div>
+      </details>
 
     </aside>
   </main>
