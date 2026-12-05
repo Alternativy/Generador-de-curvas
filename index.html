@@ -42,14 +42,13 @@
     .control-module-content { animation: moduleReveal 180ms ease-out; }
     @keyframes moduleReveal { from { opacity: 0; transform: translateY(-4px); } to { opacity: 1; transform: translateY(0); } }
 
-    /* Menú lateral de configuración */
-    .settings-backdrop { position: fixed; inset: 0; z-index: 39; background: rgba(5, 7, 4, .68); opacity: 0; visibility: hidden; transition: opacity 220ms ease, visibility 220ms ease; }
-    .settings-drawer { position: fixed; z-index: 40; top: 0; right: 0; bottom: 0; width: min( min(92vw, 460px), 460px); overflow-y: auto; padding: 5.5rem 1rem 2rem; background: rgba(22, 25, 18, .98); border-left: 1px solid rgba(218, 165, 32, .28); box-shadow: -24px 0 70px rgba(0,0,0,.45); transform: translateX(105%); visibility: hidden; transition: transform 260ms cubic-bezier(.2,.75,.25,1), visibility 260ms ease; }
-    body.settings-open .settings-backdrop { opacity: 1; visibility: visible; }
-    body.settings-open .settings-drawer { transform: translateX(0); visibility: visible; }
-    body.settings-open { overflow: hidden; }
-    .settings-drawer-close { position: absolute; top: 1.25rem; right: 1.25rem; }
-    @media (prefers-reduced-motion: reduce) { .settings-backdrop, .settings-drawer { transition: none; } }
+    /* Configuración desplegable integrada en el flujo de la home */
+    .settings-inline { width: 100%; padding: 1rem; background: rgba(22, 25, 18, .96); border: 1px solid rgba(218, 165, 32, .24); border-radius: 1.25rem; box-shadow: 0 18px 45px rgba(0,0,0,.16); animation: settingsReveal 220ms ease-out; }
+    .settings-inline[hidden] { display: none; }
+    .settings-inline-close { border: 1px solid rgba(218,165,32,.28); color: #DAA520; background: rgba(26,30,21,.8); }
+    @keyframes settingsReveal { from { opacity: 0; transform: translateY(-8px); } to { opacity: 1; transform: translateY(0); } }
+    @media (min-width: 900px) { .settings-inline { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); align-items: start; gap: .75rem; } .settings-inline > .flex.items-center.justify-between { grid-column: 1 / -1; } }
+    @media (prefers-reduced-motion: reduce) { .settings-inline { animation: none; } }
 
     /* Estilos personalizados para sliders y cuadrícula transparente */
     input[type="range"] {
@@ -186,172 +185,15 @@
   <!-- Contenedor Principal -->
   <main class="flex-1 max-w-7xl w-full mx-auto px-4 sm:px-6 py-5 grid grid-cols-1 gap-6">
 
-    <!-- Columna Izquierda: Lienzo Interactivo y Vista Editorial -->
-    <section class="w-full flex flex-col gap-2">
-
-      <!-- Presets Rápidos -->
-      <div class="bg-studio-panel border border-studio-border rounded-2xl p-3.5 flex flex-wrap items-center justify-between gap-2">
-        <span class="text-xs font-medium text-[#DAA520] uppercase tracking-wider px-1">Presets:</span>
-        <div class="flex flex-wrap gap-1.5">
-          <button type="button" data-preset="seccion" class="preset-btn px-3 py-1.5 rounded-xl text-xs font-medium bg-[#51673A]/45 text-[#DAA520] border border-[#DAA520]/45 transition cursor-pointer">
-            Separador Sección (3 capas)
-          </button>
-          <button type="button" data-preset="principal" class="preset-btn px-3 py-1.5 rounded-xl text-xs font-medium bg-[#1a1e15] hover:bg-[#313828] text-stone-300 border border-studio-border transition cursor-pointer">
-            Principal (4 capas)
-          </button>
-          <button type="button" data-preset="portada" class="preset-btn px-3 py-1.5 rounded-xl text-xs font-medium bg-[#1a1e15] hover:bg-[#313828] text-stone-300 border border-studio-border transition cursor-pointer">
-            Borde Portada (5 capas)
-          </button>
-          <button type="button" data-preset="transversal" class="preset-btn px-3 py-1.5 rounded-xl text-xs font-medium bg-[#1a1e15] hover:bg-[#313828] text-stone-300 border border-studio-border transition cursor-pointer">
-            Header Transversal
-          </button>
-          <button type="button" data-preset="footer" class="preset-btn px-3 py-1.5 rounded-xl text-xs font-medium bg-[#1a1e15] hover:bg-[#313828] text-stone-300 border border-studio-border transition cursor-pointer">
-            Pie de Página (2 capas)
-          </button>
-          <button type="button" data-preset="logaritmica" class="preset-btn px-3 py-1.5 rounded-xl text-xs font-medium bg-[#1a1e15] hover:bg-[#313828] text-stone-300 border border-studio-border transition cursor-pointer">
-            Onda Logarítmica
-          </button>
-        </div>
-      </div>
-
-      <!-- Transición de Curva entre Presets y Lienzo -->
-      <div class="w-full px-3 py-0.5 pointer-events-none select-none">
-        <svg class="w-full h-4 block" viewBox="0 0 1000 32" preserveAspectRatio="none" shape-rendering="geometricPrecision">
-          <path d="M0,16 C166,4 333,28 500,16 C666,4 833,28 1000,16" fill="none" stroke="#51673A" stroke-width="1.8" stroke-opacity="0.85" stroke-linecap="round" />
-          <path d="M0,19 C200,29 400,5 600,18 C800,30 900,10 1000,14" fill="none" stroke="#DAA520" stroke-width="1.2" stroke-opacity="0.55" stroke-linecap="round" />
-          <path d="M0,13 C250,3 500,27 750,14 C875,8 940,20 1000,18" fill="none" stroke="#51673A" stroke-width="0.9" stroke-opacity="0.4" stroke-linecap="round" />
-        </svg>
-      </div>
-
-      <!-- Visor Principal -->
-      <div class="bg-studio-panel border border-studio-border rounded-2xl overflow-hidden flex flex-col shadow-xl">
-        <!-- Barra de herramientas del lienzo -->
-        <div class="px-4 py-2.5 border-b border-studio-border flex flex-wrap items-center justify-between gap-2 bg-[#1c2017]">
-          <div class="flex items-center gap-2">
-            <span class="w-2.5 h-2.5 rounded-full bg-[#DAA520]"></span>
-            <span class="text-xs font-medium text-stone-200">Lienzo Vectorial en Vivo</span>
-            <span id="hud-dimensions" class="text-[11px] font-mono text-stone-300 bg-[#25291E] border border-studio-border px-2 py-0.5 rounded-md">Dimensiones de salida</span>
-            <span id="hud-aa-badge" class="text-[11px] font-mono text-[#DAA520] bg-[#51673A]/30 border border-[#DAA520]/30 px-2 py-0.5 rounded-md">Curva suavizada · Calidad alta</span>
-          </div>
-
-          <div class="flex items-center gap-1.5">
-            <button id="toggle-loupe" type="button" class="px-2.5 py-1 rounded-lg text-xs font-medium bg-[#25291E] text-stone-300 border border-studio-border hover:text-white transition cursor-pointer flex items-center gap-1">
-              <svg class="w-3.5 h-3.5 text-[#DAA520]" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                <circle cx="11" cy="11" r="8"></circle>
-                <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
-                <line x1="11" y1="8" x2="11" y2="14"></line>
-                <line x1="8" y1="11" x2="14" y2="11"></line>
-              </svg>
-              Vista ampliada
-            </button>
-            <button id="toggle-bg" type="button" class="px-2.5 py-1 rounded-lg text-xs font-medium bg-[#25291E] text-stone-300 border border-studio-border hover:text-white transition cursor-pointer">
-              Fondo: Blanco (Auto)
-            </button>
-            <button id="toggle-grid" type="button" class="px-2.5 py-1 rounded-lg text-xs font-medium bg-[#25291E] text-stone-300 border border-studio-border hover:text-white transition cursor-pointer">
-              Cuadrícula: Off
-            </button>
-            <button id="toggle-editorial" type="button" class="px-2.5 py-1 rounded-lg text-xs font-medium bg-[#25291E] text-stone-300 border border-studio-border hover:text-white transition cursor-pointer">
-              Vista Editorial: Activa
-            </button>
-          </div>
-        </div>
-
-        <!-- Área de Visualización -->
-        <div id="canvas-stage" class="bg-solid-light relative min-h-[340px] sm:min-h-[400px] flex flex-col justify-center items-center p-6 sm:p-10 transition-colors duration-200 overflow-hidden">
-
-          <!-- Simulación de página editorial -->
-          <div id="editorial-page" class="w-full max-w-2xl bg-white shadow-lg rounded-xl border border-stone-200/90 p-6 sm:p-10 transition-all duration-200">
-            <div id="editorial-top-text" class="space-y-2 mb-3">
-              <div id="editorial-kicker-1" class="text-[10px] font-sans font-semibold uppercase tracking-widest text-[#51673A]">Vista previa de composición</div>
-              <h2 id="editorial-heading" class="font-serif text-2xl sm:text-[26px] font-bold uppercase text-[#25291E] tracking-wide leading-snug">Composición de ondas</h2>
-              <p id="editorial-body-1" class="font-sans text-xs sm:text-sm text-stone-600 leading-relaxed">
-                Ajustá los parámetros para crear una composición que se adapte a tu diseño.
-              </p>
-            </div>
-
-            <!-- Contenedor del SVG Generado -->
-            <div id="svg-mount" class="w-full my-2 flex items-center justify-center"></div>
-
-            <div id="editorial-bottom-text" class="space-y-2 mt-3">
-              <div id="editorial-kicker-2" class="text-[10px] font-sans font-semibold uppercase tracking-widest text-[#51673A]">Personalizá el resultado</div>
-              <p id="editorial-body-2" class="font-sans text-xs sm:text-sm text-stone-600 leading-relaxed">
-                Combiná curvas, colores y capas. Luego descargá el resultado en el formato que necesites.
-              </p>
-            </div>
-          </div>
-
-          <!-- Sección de interfaz -->
-          <div id="aa-loupe" class="hidden pointer-events-none absolute z-20 w-44 h-44 rounded-full border-2 border-[#DAA520] shadow-2xl overflow-hidden bg-white flex flex-col items-center justify-center">
-            <div id="loupe-svg-mount" class="w-full h-full"></div>
-            <div class="absolute bottom-2 px-2 py-0.5 rounded-full bg-[#25291E]/90 text-[9px] font-mono text-[#DAA520] border border-[#DAA520]/40">
-              Zoom 300%
-            </div>
-          </div>
-
-          <!-- Indicador de Regla de Amplitud -->
-          <div id="amplitude-badge" class="mt-4 px-3 py-1 rounded-full text-[11px] font-mono bg-[#25291E] text-[#DAA520] border border-[#DAA520]/40 shadow">
-            Amplitud: 12% del marco
-          </div>
-        </div>
-      </div>
-
-      <!-- Transición de Curva entre Lienzo e Inspector SVG/PNG -->
-      <div class="w-full px-3 py-1 pointer-events-none select-none">
-        <svg class="w-full h-5 block" viewBox="0 0 1000 36" preserveAspectRatio="none" shape-rendering="geometricPrecision">
-          <path d="M0,18 C180,32 360,4 540,18 C720,32 880,8 1000,18" fill="none" stroke="#DAA520" stroke-width="1.7" stroke-opacity="0.7" stroke-linecap="round" />
-          <path d="M0,22 C220,8 440,32 660,16 C820,6 910,26 1000,21" fill="none" stroke="#51673A" stroke-width="1.3" stroke-opacity="0.8" stroke-linecap="round" />
-          <path d="M0,14 C150,24 380,6 610,22 C790,34 900,12 1000,15" fill="none" stroke="#51673A" stroke-width="0.9" stroke-opacity="0.45" stroke-linecap="round" />
-        </svg>
-      </div>
-
-      <!-- Inspector de Código SVG + Exportación PNG -->
-      <div class="bg-studio-panel border border-studio-border rounded-2xl p-4 flex flex-col gap-3">
-        <div class="flex items-center justify-between">
-          <span class="text-xs font-medium text-stone-200 flex items-center gap-2">
-            <span class="w-2 h-2 rounded-full bg-[#DAA520]"></span>
-            Vista previa SVG y exportación PNG
-          </span>
-          <span id="layer-summary" class="text-[11px] font-mono text-stone-400">3 capas · Curva suavizada</span>
-        </div>
-        <details class="rounded-xl border border-studio-border/80">
-          <summary class="px-3 py-2 text-xs text-stone-300 cursor-pointer">Ver código SVG (avanzado)</summary>
-          <pre id="svg-code-preview" class="bg-[#141711] border-t border-studio-border rounded-b-xl p-3 text-[11px] font-mono text-stone-300 overflow-x-auto max-h-32 leading-relaxed select-all"></pre>
-        </details>
-
-        <!-- Barra dedicada de Exportación PNG Transparente -->
-        <div class="pt-2.5 border-t border-studio-border/80 flex flex-wrap items-center justify-between gap-3">
-          <div class="flex flex-wrap items-center gap-2">
-            <span class="text-xs font-medium text-stone-200">Exportar imagen PNG (transparente):</span>
-            <div class="inline-flex rounded-lg bg-[#141711] p-0.5 border border-studio-border">
-              <button type="button" data-png-dpi="96" class="png-dpi-btn px-2.5 py-1 rounded-md text-[11px] font-mono text-stone-400 hover:text-white transition cursor-pointer">Web 96 DPI</button>
-              <button type="button" data-png-dpi="150" class="png-dpi-btn px-2.5 py-1 rounded-md text-[11px] font-mono text-stone-400 hover:text-white transition cursor-pointer">Retina 150 DPI</button>
-              <button type="button" data-png-dpi="300" class="png-dpi-btn px-2.5 py-1 rounded-md text-[11px] font-mono bg-[#51673A]/45 text-[#DAA520] border border-[#DAA520]/40 transition cursor-pointer">Impresión 300 DPI</button>
-            </div>
-          </div>
-
-          <button id="btn-export-png-panel" type="button"
-            class="px-4 py-2 rounded-xl text-xs font-semibold bg-[#DAA520] hover:bg-[#e5b22e] text-[#25291E] shadow-md shadow-black/40 transition flex items-center gap-2 cursor-pointer">
-            <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
-              <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path>
-              <polyline points="7 10 12 15 17 10"></polyline>
-              <line x1="12" y1="15" x2="12" y2="3"></line>
-            </svg>
-            <span id="btn-export-png-label">Descargar PNG (1950 × 180 px)</span>
-          </button>
-        </div>
-      </div>
-    </section>
-
-    <div id="settings-backdrop" class="settings-backdrop" aria-hidden="true"></div>
     <!-- Menú hamburguesa: opciones de modificación -->
-    <aside id="settings-panel" class="settings-drawer flex flex-col gap-3" aria-label="Opciones de modificación" aria-hidden="true">
+    <aside id="settings-panel" class="settings-inline flex flex-col gap-3" hidden aria-label="Opciones de modificación" aria-hidden="true">
       <div class="flex items-center justify-between pb-3 border-b border-studio-border">
         <div>
           <p class="font-serif text-xl text-white">Configuración</p>
           <p class="text-[11px] text-stone-400">Personalizá tu composición</p>
         </div>
-        <button id="btn-settings-close" type="button" class="settings-drawer-close w-9 h-9 rounded-full border border-studio-border bg-[#1a1e15] text-stone-300 hover:text-[#DAA520] flex items-center justify-center" aria-label="Cerrar configuración">
-          <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="m18 6-12 12M6 6l12 12"/></svg>
+        <button id="btn-settings-close" type="button" class="settings-inline-close px-3 py-1.5 rounded-lg text-xs rounded-full border border-studio-border bg-[#1a1e15] text-stone-300 hover:text-[#DAA520] flex items-center justify-center" aria-label="Cerrar configuración">
+          Cerrar
         </button>
       </div>
 
@@ -724,6 +566,165 @@
       </details>
 
     </aside>
+
+
+    <!-- Columna Izquierda: Lienzo Interactivo y Vista Editorial -->
+    <section class="w-full flex flex-col gap-2">
+
+      <!-- Presets Rápidos -->
+      <div class="bg-studio-panel border border-studio-border rounded-2xl p-3.5 flex flex-wrap items-center justify-between gap-2">
+        <span class="text-xs font-medium text-[#DAA520] uppercase tracking-wider px-1">Presets:</span>
+        <div class="flex flex-wrap gap-1.5">
+          <button type="button" data-preset="seccion" class="preset-btn px-3 py-1.5 rounded-xl text-xs font-medium bg-[#51673A]/45 text-[#DAA520] border border-[#DAA520]/45 transition cursor-pointer">
+            Separador Sección (3 capas)
+          </button>
+          <button type="button" data-preset="principal" class="preset-btn px-3 py-1.5 rounded-xl text-xs font-medium bg-[#1a1e15] hover:bg-[#313828] text-stone-300 border border-studio-border transition cursor-pointer">
+            Principal (4 capas)
+          </button>
+          <button type="button" data-preset="portada" class="preset-btn px-3 py-1.5 rounded-xl text-xs font-medium bg-[#1a1e15] hover:bg-[#313828] text-stone-300 border border-studio-border transition cursor-pointer">
+            Borde Portada (5 capas)
+          </button>
+          <button type="button" data-preset="transversal" class="preset-btn px-3 py-1.5 rounded-xl text-xs font-medium bg-[#1a1e15] hover:bg-[#313828] text-stone-300 border border-studio-border transition cursor-pointer">
+            Header Transversal
+          </button>
+          <button type="button" data-preset="footer" class="preset-btn px-3 py-1.5 rounded-xl text-xs font-medium bg-[#1a1e15] hover:bg-[#313828] text-stone-300 border border-studio-border transition cursor-pointer">
+            Pie de Página (2 capas)
+          </button>
+          <button type="button" data-preset="logaritmica" class="preset-btn px-3 py-1.5 rounded-xl text-xs font-medium bg-[#1a1e15] hover:bg-[#313828] text-stone-300 border border-studio-border transition cursor-pointer">
+            Onda Logarítmica
+          </button>
+        </div>
+      </div>
+
+      <!-- Transición de Curva entre Presets y Lienzo -->
+      <div class="w-full px-3 py-0.5 pointer-events-none select-none">
+        <svg class="w-full h-4 block" viewBox="0 0 1000 32" preserveAspectRatio="none" shape-rendering="geometricPrecision">
+          <path d="M0,16 C166,4 333,28 500,16 C666,4 833,28 1000,16" fill="none" stroke="#51673A" stroke-width="1.8" stroke-opacity="0.85" stroke-linecap="round" />
+          <path d="M0,19 C200,29 400,5 600,18 C800,30 900,10 1000,14" fill="none" stroke="#DAA520" stroke-width="1.2" stroke-opacity="0.55" stroke-linecap="round" />
+          <path d="M0,13 C250,3 500,27 750,14 C875,8 940,20 1000,18" fill="none" stroke="#51673A" stroke-width="0.9" stroke-opacity="0.4" stroke-linecap="round" />
+        </svg>
+      </div>
+
+      <!-- Visor Principal -->
+      <div class="bg-studio-panel border border-studio-border rounded-2xl overflow-hidden flex flex-col shadow-xl">
+        <!-- Barra de herramientas del lienzo -->
+        <div class="px-4 py-2.5 border-b border-studio-border flex flex-wrap items-center justify-between gap-2 bg-[#1c2017]">
+          <div class="flex items-center gap-2">
+            <span class="w-2.5 h-2.5 rounded-full bg-[#DAA520]"></span>
+            <span class="text-xs font-medium text-stone-200">Lienzo Vectorial en Vivo</span>
+            <span id="hud-dimensions" class="text-[11px] font-mono text-stone-300 bg-[#25291E] border border-studio-border px-2 py-0.5 rounded-md">Dimensiones de salida</span>
+            <span id="hud-aa-badge" class="text-[11px] font-mono text-[#DAA520] bg-[#51673A]/30 border border-[#DAA520]/30 px-2 py-0.5 rounded-md">Curva suavizada · Calidad alta</span>
+          </div>
+
+          <div class="flex items-center gap-1.5">
+            <button id="toggle-loupe" type="button" class="px-2.5 py-1 rounded-lg text-xs font-medium bg-[#25291E] text-stone-300 border border-studio-border hover:text-white transition cursor-pointer flex items-center gap-1">
+              <svg class="w-3.5 h-3.5 text-[#DAA520]" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <circle cx="11" cy="11" r="8"></circle>
+                <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+                <line x1="11" y1="8" x2="11" y2="14"></line>
+                <line x1="8" y1="11" x2="14" y2="11"></line>
+              </svg>
+              Vista ampliada
+            </button>
+            <button id="toggle-bg" type="button" class="px-2.5 py-1 rounded-lg text-xs font-medium bg-[#25291E] text-stone-300 border border-studio-border hover:text-white transition cursor-pointer">
+              Fondo: Blanco (Auto)
+            </button>
+            <button id="toggle-grid" type="button" class="px-2.5 py-1 rounded-lg text-xs font-medium bg-[#25291E] text-stone-300 border border-studio-border hover:text-white transition cursor-pointer">
+              Cuadrícula: Off
+            </button>
+            <button id="toggle-editorial" type="button" class="px-2.5 py-1 rounded-lg text-xs font-medium bg-[#25291E] text-stone-300 border border-studio-border hover:text-white transition cursor-pointer">
+              Vista Editorial: Activa
+            </button>
+          </div>
+        </div>
+
+        <!-- Área de Visualización -->
+        <div id="canvas-stage" class="bg-solid-light relative min-h-[340px] sm:min-h-[400px] flex flex-col justify-center items-center p-6 sm:p-10 transition-colors duration-200 overflow-hidden">
+
+          <!-- Simulación de página editorial -->
+          <div id="editorial-page" class="w-full max-w-2xl bg-white shadow-lg rounded-xl border border-stone-200/90 p-6 sm:p-10 transition-all duration-200">
+            <div id="editorial-top-text" class="space-y-2 mb-3">
+              <div id="editorial-kicker-1" class="text-[10px] font-sans font-semibold uppercase tracking-widest text-[#51673A]">Vista previa de composición</div>
+              <h2 id="editorial-heading" class="font-serif text-2xl sm:text-[26px] font-bold uppercase text-[#25291E] tracking-wide leading-snug">Composición de ondas</h2>
+              <p id="editorial-body-1" class="font-sans text-xs sm:text-sm text-stone-600 leading-relaxed">
+                Ajustá los parámetros para crear una composición que se adapte a tu diseño.
+              </p>
+            </div>
+
+            <!-- Contenedor del SVG Generado -->
+            <div id="svg-mount" class="w-full my-2 flex items-center justify-center"></div>
+
+            <div id="editorial-bottom-text" class="space-y-2 mt-3">
+              <div id="editorial-kicker-2" class="text-[10px] font-sans font-semibold uppercase tracking-widest text-[#51673A]">Personalizá el resultado</div>
+              <p id="editorial-body-2" class="font-sans text-xs sm:text-sm text-stone-600 leading-relaxed">
+                Combiná curvas, colores y capas. Luego descargá el resultado en el formato que necesites.
+              </p>
+            </div>
+          </div>
+
+          <!-- Sección de interfaz -->
+          <div id="aa-loupe" class="hidden pointer-events-none absolute z-20 w-44 h-44 rounded-full border-2 border-[#DAA520] shadow-2xl overflow-hidden bg-white flex flex-col items-center justify-center">
+            <div id="loupe-svg-mount" class="w-full h-full"></div>
+            <div class="absolute bottom-2 px-2 py-0.5 rounded-full bg-[#25291E]/90 text-[9px] font-mono text-[#DAA520] border border-[#DAA520]/40">
+              Zoom 300%
+            </div>
+          </div>
+
+          <!-- Indicador de Regla de Amplitud -->
+          <div id="amplitude-badge" class="mt-4 px-3 py-1 rounded-full text-[11px] font-mono bg-[#25291E] text-[#DAA520] border border-[#DAA520]/40 shadow">
+            Amplitud: 12% del marco
+          </div>
+        </div>
+      </div>
+
+      <!-- Transición de Curva entre Lienzo e Inspector SVG/PNG -->
+      <div class="w-full px-3 py-1 pointer-events-none select-none">
+        <svg class="w-full h-5 block" viewBox="0 0 1000 36" preserveAspectRatio="none" shape-rendering="geometricPrecision">
+          <path d="M0,18 C180,32 360,4 540,18 C720,32 880,8 1000,18" fill="none" stroke="#DAA520" stroke-width="1.7" stroke-opacity="0.7" stroke-linecap="round" />
+          <path d="M0,22 C220,8 440,32 660,16 C820,6 910,26 1000,21" fill="none" stroke="#51673A" stroke-width="1.3" stroke-opacity="0.8" stroke-linecap="round" />
+          <path d="M0,14 C150,24 380,6 610,22 C790,34 900,12 1000,15" fill="none" stroke="#51673A" stroke-width="0.9" stroke-opacity="0.45" stroke-linecap="round" />
+        </svg>
+      </div>
+
+      <!-- Inspector de Código SVG + Exportación PNG -->
+      <div class="bg-studio-panel border border-studio-border rounded-2xl p-4 flex flex-col gap-3">
+        <div class="flex items-center justify-between">
+          <span class="text-xs font-medium text-stone-200 flex items-center gap-2">
+            <span class="w-2 h-2 rounded-full bg-[#DAA520]"></span>
+            Vista previa SVG y exportación PNG
+          </span>
+          <span id="layer-summary" class="text-[11px] font-mono text-stone-400">3 capas · Curva suavizada</span>
+        </div>
+        <details class="rounded-xl border border-studio-border/80">
+          <summary class="px-3 py-2 text-xs text-stone-300 cursor-pointer">Ver código SVG (avanzado)</summary>
+          <pre id="svg-code-preview" class="bg-[#141711] border-t border-studio-border rounded-b-xl p-3 text-[11px] font-mono text-stone-300 overflow-x-auto max-h-32 leading-relaxed select-all"></pre>
+        </details>
+
+        <!-- Barra dedicada de Exportación PNG Transparente -->
+        <div class="pt-2.5 border-t border-studio-border/80 flex flex-wrap items-center justify-between gap-3">
+          <div class="flex flex-wrap items-center gap-2">
+            <span class="text-xs font-medium text-stone-200">Exportar imagen PNG (transparente):</span>
+            <div class="inline-flex rounded-lg bg-[#141711] p-0.5 border border-studio-border">
+              <button type="button" data-png-dpi="96" class="png-dpi-btn px-2.5 py-1 rounded-md text-[11px] font-mono text-stone-400 hover:text-white transition cursor-pointer">Web 96 DPI</button>
+              <button type="button" data-png-dpi="150" class="png-dpi-btn px-2.5 py-1 rounded-md text-[11px] font-mono text-stone-400 hover:text-white transition cursor-pointer">Retina 150 DPI</button>
+              <button type="button" data-png-dpi="300" class="png-dpi-btn px-2.5 py-1 rounded-md text-[11px] font-mono bg-[#51673A]/45 text-[#DAA520] border border-[#DAA520]/40 transition cursor-pointer">Impresión 300 DPI</button>
+            </div>
+          </div>
+
+          <button id="btn-export-png-panel" type="button"
+            class="px-4 py-2 rounded-xl text-xs font-semibold bg-[#DAA520] hover:bg-[#e5b22e] text-[#25291E] shadow-md shadow-black/40 transition flex items-center gap-2 cursor-pointer">
+            <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path>
+              <polyline points="7 10 12 15 17 10"></polyline>
+              <line x1="12" y1="15" x2="12" y2="3"></line>
+            </svg>
+            <span id="btn-export-png-label">Descargar PNG (1950 × 180 px)</span>
+          </button>
+        </div>
+      </div>
+    </section>
+
+
   </main>
 
   <!-- Pie de página -->
@@ -759,28 +760,27 @@
       const PHI = (1 + Math.sqrt(5)) / 2;
       const FIBONACCI = [1, 1, 2, 3, 5, 8];
 
-      // Menú hamburguesa de configuración
+      // Menú hamburguesa: despliega la configuración dentro de la home
       const settingsMenuButton = document.getElementById('btn-settings-menu');
       const settingsPanel = document.getElementById('settings-panel');
-      const settingsBackdrop = document.getElementById('settings-backdrop');
-      const settingsCloseButton = document.getElementById('btn-settings-close');
+      const settingsCloseButton = settingsPanel?.querySelector('.settings-inline-close');
 
       const setSettingsOpen = (open) => {
-        document.body.classList.toggle('settings-open', open);
-        settingsMenuButton?.setAttribute('aria-expanded', String(open));
-        settingsMenuButton?.setAttribute('aria-label', open ? 'Cerrar configuración' : 'Abrir configuración');
-        settingsPanel?.setAttribute('aria-hidden', String(!open));
-        if (open) settingsCloseButton?.focus();
-        else settingsMenuButton?.focus();
+        if (!settingsPanel || !settingsMenuButton) return;
+        settingsPanel.hidden = !open;
+        settingsPanel.setAttribute('aria-hidden', String(!open));
+        settingsMenuButton.setAttribute('aria-expanded', String(open));
+        settingsMenuButton.setAttribute('aria-label', open ? 'Cerrar configuración' : 'Abrir configuración');
+        if (open) settingsPanel.querySelector('summary')?.focus();
+        else settingsMenuButton.focus();
       };
 
       settingsMenuButton?.addEventListener('click', () => {
-        setSettingsOpen(!document.body.classList.contains('settings-open'));
+        setSettingsOpen(settingsPanel?.hidden ?? true);
       });
       settingsCloseButton?.addEventListener('click', () => setSettingsOpen(false));
-      settingsBackdrop?.addEventListener('click', () => setSettingsOpen(false));
       document.addEventListener('keydown', (event) => {
-        if (event.key === 'Escape' && document.body.classList.contains('settings-open')) setSettingsOpen(false);
+        if (event.key === 'Escape' && settingsPanel && !settingsPanel.hidden) setSettingsOpen(false);
       });
 
       // Estado inicial del generador
