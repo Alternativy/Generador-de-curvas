@@ -923,23 +923,42 @@
             const mix = Math.max(0, Math.min(1, state.quantizeMix / 100));
             const xSteps = Math.max(8, state.horizontalSteps);
             const yStep = layerAmp / Math.max(4, state.verticalLevels);
-            const yAt = (t) => {
+            const continuousYAt = (t) => {
               const sampleIndex = Math.max(0, Math.min(samples, Math.round(t * samples)));
-              const sampleT = sampleIndex / samples;
-              const tiltY = (0.5 - sampleT) * tiltOffsetTotal;
-              const continuous = rawVals[sampleIndex] * normFactor * layerAmp;
-              const stepped = Math.round(continuous / yStep) * yStep;
-              return midY + tiltY + layerOffset + continuous * (1 - mix) + stepped * mix;
+              const tiltY = (0.5 - t) * tiltOffsetTotal;
+              return midY + tiltY + layerOffset + rawVals[sampleIndex] * normFactor * layerAmp;
             };
-            const commands = [`M 0 ${yAt(0).toFixed(3)}`];
-            for (let step = 0; step < xSteps; step++) {
-              const nextX = Math.min(vbW, (step + 1) * vbW / xSteps);
-              commands.push(`L ${nextX.toFixed(3)} ${yAt(step / xSteps).toFixed(3)}`);
-              commands.push(`L ${nextX.toFixed(3)} ${yAt(nextX / vbW).toFixed(3)}`);
+            const quantizedYAt = (t) => {
+              const heldT = Math.floor(Math.min(0.999999, Math.max(0, t)) * xSteps) / xSteps;
+              const sampleIndex = Math.max(0, Math.min(samples, Math.round(heldT * samples)));
+              const tiltY = (0.5 - heldT) * tiltOffsetTotal;
+              const displacement = rawVals[sampleIndex] * normFactor * layerAmp;
+              const stepped = Math.round(displacement / yStep) * yStep;
+              return midY + tiltY + layerOffset + stepped;
+            };
+            if (mix === 0) {
+              d = state.curveMode === 'bezier' ? pointsToCatmullRomPath(pts) : pointsToPolylinePath(pts);
+            } else if (mix === 1) {
+              const commands = ['M 0 ' + quantizedYAt(0).toFixed(3)];
+              for (let step = 0; step < xSteps; step++) {
+                const nextX = Math.min(vbW, (step + 1) * vbW / xSteps);
+                commands.push('L ' + nextX.toFixed(3) + ' ' + quantizedYAt(step / xSteps).toFixed(3));
+                commands.push('L ' + nextX.toFixed(3) + ' ' + quantizedYAt(nextX / vbW).toFixed(3));
+              }
+              d = commands.join(' ');
+              lineJoin = 'miter';
+              lineCap = 'square';
+            } else {
+              const commands = [];
+              for (let sample = 0; sample <= samples; sample++) {
+                const t = sample / samples;
+                const continuous = continuousYAt(t);
+                const stepped = quantizedYAt(t);
+                const blended = continuous * (1 - mix) + stepped * mix;
+                commands.push((sample === 0 ? 'M ' : 'L ') + (t * vbW).toFixed(3) + ' ' + blended.toFixed(3));
+              }
+              d = commands.join(' ');
             }
-            d = commands.join(' ');
-            lineJoin = 'miter';
-            lineCap = 'square';
           } else {
             d = state.curveMode === 'bezier' ? pointsToCatmullRomPath(pts) : pointsToPolylinePath(pts);
           }
