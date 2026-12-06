@@ -188,6 +188,9 @@
           <button type="button" data-preset="logaritmica" class="preset-btn px-3 py-1.5 rounded-xl text-xs font-medium bg-[#1a1e15] hover:bg-[#313828] text-stone-300 border border-studio-border transition cursor-pointer">
             Onda Logarítmica
           </button>
+          <button type="button" data-preset="quantized" class="preset-btn px-3 py-1.5 rounded-xl text-xs font-medium bg-[#1a1e15] hover:bg-[#313828] text-stone-300 border border-studio-border transition cursor-pointer">
+            Quantized Harmonic
+          </button>
         </div>
       </div>
 
@@ -589,6 +592,32 @@
           </div>
           <input id="input-fourier" type="range" min="0" max="6" step="1" value="0" class="w-full" />
         </div>
+
+        <details class="rounded-xl border border-studio-border bg-[#1a1e15]/70 p-3 space-y-3">
+          <summary class="cursor-pointer list-none flex items-center justify-between text-xs font-semibold uppercase tracking-wider text-[#DAA520]">
+            <span>Quantization · Bit-crush</span><span aria-hidden="true">⌄</span>
+          </summary>
+          <div class="pt-3 space-y-3">
+            <label class="flex items-center justify-between gap-3 text-xs text-stone-200">
+              <span>Enable Quantize</span><input id="input-quantize-enabled" type="checkbox" class="accent-[#DAA520] w-4 h-4" />
+            </label>
+            <div class="space-y-1.5">
+              <div class="flex justify-between text-xs"><label for="input-quantize-x">Horizontal Steps (X)</label><span id="val-quantize-x" class="font-mono text-[#DAA520]">64</span></div>
+              <input id="input-quantize-x" type="range" min="8" max="256" step="1" value="64" class="w-full" />
+            </div>
+            <div class="space-y-1.5">
+              <div class="flex justify-between text-xs"><label for="input-quantize-y">Vertical Levels (Y)</label><span id="val-quantize-y" class="font-mono text-[#DAA520]">16</span></div>
+              <input id="input-quantize-y" type="range" min="4" max="64" step="1" value="16" class="w-full" />
+            </div>
+            <div class="space-y-1.5">
+              <div class="flex justify-between text-xs"><label for="input-quantize-mix">Quantize Mix</label><span id="val-quantize-mix" class="font-mono text-[#DAA520]">100%</span></div>
+              <input id="input-quantize-mix" type="range" min="0" max="100" step="1" value="100" class="w-full" />
+            </div>
+            <label class="flex items-center justify-between gap-3 text-xs text-stone-200">
+              <span>Double-stroke / Echo ribbon</span><input id="input-quantize-echo" type="checkbox" class="accent-[#DAA520] w-4 h-4" />
+            </label>
+          </div>
+        </details>
       </div>
 
       <!-- Sección de interfaz -->
@@ -725,6 +754,11 @@
         freqMult: 1.0,
         freqMode: 'fibonacci', // 'fibonacci' | 'harmonic' | 'logarithmic'
         fourierTerms: 0,
+        quantizeEnabled: false,
+        horizontalSteps: 64,
+        verticalLevels: 16,
+        quantizeMix: 100,
+        quantizeEcho: false,
         layers: 3,
         baseStrokePt: 2.0,
         phaseStepDeg: 137.5,
@@ -747,7 +781,8 @@
         portada: { layers: 5, heightIn: 1.4, cycles: 2.0, amplitudePct: 14, freqMult: 1.0, freqMode: 'fibonacci', fourierTerms: 2, baseStrokePt: 2.2, phaseStepDeg: 137.5, tiltDeg: 0, spreadPct: 85 },
         transversal: { layers: 5, heightIn: 1.6, cycles: 1.5, amplitudePct: 14, freqMult: 1.0, freqMode: 'fibonacci', fourierTerms: 2, baseStrokePt: 2.2, phaseStepDeg: 137.5, tiltDeg: -16, spreadPct: 90 },
         footer: { layers: 2, heightIn: 0.4, cycles: 1.25, amplitudePct: 10, freqMult: 1.0, freqMode: 'fibonacci', fourierTerms: 0, baseStrokePt: 1.6, phaseStepDeg: 137.5, tiltDeg: 0, spreadPct: 50 },
-        logaritmica: { layers: 3, heightIn: 0.75, cycles: 2.5, amplitudePct: 14, freqMult: 1.2, freqMode: 'logarithmic', fourierTerms: 1, baseStrokePt: 2.0, phaseStepDeg: 137.5, tiltDeg: 0, spreadPct: 70 }
+        logaritmica: { layers: 3, heightIn: 0.75, cycles: 2.5, amplitudePct: 14, freqMult: 1.2, freqMode: 'logarithmic', fourierTerms: 1, baseStrokePt: 2.0, phaseStepDeg: 137.5, tiltDeg: 0, spreadPct: 70 },
+        quantized: { layers: 4, heightIn: 0.9, cycles: 1.75, amplitudePct: 16, freqMult: 1.0, freqMode: 'harmonic', fourierTerms: 4, quantizeEnabled: true, horizontalSteps: 72, verticalLevels: 18, quantizeMix: 100, quantizeEcho: true, baseStrokePt: 2.1, phaseStepDeg: 137.5, tiltDeg: 0, spreadPct: 75 }
       };
 
       // Referencias del DOM
@@ -878,17 +913,64 @@
             pts.push({ x, y });
           }
 
-          const d = state.curveMode === 'bezier'
-            ? pointsToCatmullRomPath(pts)
-            : pointsToPolylinePath(pts);
-
           const layerPalette = [state.color, state.color2, state.color3];
-          const strokeColor = state.multiColor
-            ? layerPalette[i % layerPalette.length]
-            : state.color;
+          const strokeColor = state.multiColor ? layerPalette[i % layerPalette.length] : state.color;
+          let d;
+          let lineJoin = 'round';
+          let lineCap = 'round';
+
+          if (state.quantizeEnabled) {
+            const mix = Math.max(0, Math.min(1, state.quantizeMix / 100));
+            const xSteps = Math.max(8, state.horizontalSteps);
+            const yStep = layerAmp / Math.max(4, state.verticalLevels);
+            const continuousYAt = (t) => {
+              const sampleIndex = Math.max(0, Math.min(samples, Math.round(t * samples)));
+              const tiltY = (0.5 - t) * tiltOffsetTotal;
+              return midY + tiltY + layerOffset + rawVals[sampleIndex] * normFactor * layerAmp;
+            };
+            const quantizedYAt = (t) => {
+              const heldT = Math.floor(Math.min(0.999999, Math.max(0, t)) * xSteps) / xSteps;
+              const sampleIndex = Math.max(0, Math.min(samples, Math.round(heldT * samples)));
+              const tiltY = (0.5 - heldT) * tiltOffsetTotal;
+              const displacement = rawVals[sampleIndex] * normFactor * layerAmp;
+              const stepped = Math.round(displacement / yStep) * yStep;
+              return midY + tiltY + layerOffset + stepped;
+            };
+            if (mix === 0) {
+              d = state.curveMode === 'bezier' ? pointsToCatmullRomPath(pts) : pointsToPolylinePath(pts);
+            } else if (mix === 1) {
+              const commands = ['M 0 ' + quantizedYAt(0).toFixed(3)];
+              for (let step = 0; step < xSteps; step++) {
+                const nextX = Math.min(vbW, (step + 1) * vbW / xSteps);
+                commands.push('L ' + nextX.toFixed(3) + ' ' + quantizedYAt(step / xSteps).toFixed(3));
+                commands.push('L ' + nextX.toFixed(3) + ' ' + quantizedYAt(nextX / vbW).toFixed(3));
+              }
+              d = commands.join(' ');
+              lineJoin = 'miter';
+              lineCap = 'square';
+            } else {
+              const commands = [];
+              for (let sample = 0; sample <= samples; sample++) {
+                const t = sample / samples;
+                const continuous = continuousYAt(t);
+                const stepped = quantizedYAt(t);
+                const blended = continuous * (1 - mix) + stepped * mix;
+                commands.push((sample === 0 ? 'M ' : 'L ') + (t * vbW).toFixed(3) + ' ' + blended.toFixed(3));
+              }
+              d = commands.join(' ');
+            }
+          } else {
+            d = state.curveMode === 'bezier' ? pointsToCatmullRomPath(pts) : pointsToPolylinePath(pts);
+          }
+
+          if (state.quantizeEnabled && state.quantizeEcho) {
+            const echoColor = state.multiColor ? layerPalette[(i + 1) % layerPalette.length] : state.color2;
+            const echoOffset = Math.max(1.5, (layerAmp / Math.max(4, state.verticalLevels)) * 0.55);
+            paths.push(`  <path d="${d}" transform="translate(0 ${echoOffset.toFixed(2)})" fill="none" stroke="${echoColor}" stroke-width="${(strokePx * 1.65).toFixed(2)}" stroke-opacity="${(opacity * 0.32).toFixed(2)}" stroke-linecap="square" stroke-linejoin="miter" />`);
+          }
 
           paths.push(
-            `  <path d="${d}" fill="none" stroke="${strokeColor}" stroke-width="${strokePx.toFixed(2)}" stroke-opacity="${opacity}" stroke-linecap="round" stroke-linejoin="round" />`
+            `  <path d="${d}" fill="none" stroke="${strokeColor}" stroke-width="${strokePx.toFixed(2)}" stroke-opacity="${opacity}" stroke-linecap="${lineCap}" stroke-linejoin="${lineJoin}" />`
           );
         }
 
@@ -1098,6 +1180,13 @@
       bindSlider('input-amplitude', 'val-amplitude', 'amplitudePct', (v) => `${v}%`);
       bindSlider('input-freq-mult', 'val-freq-mult', 'freqMult', (v) => `${v.toFixed(1)}×`);
       bindSlider('input-fourier', 'val-fourier', 'fourierTerms', (v) => v === 0 ? 'Sin variación' : `${v} ${v === 1 ? 'nivel' : 'niveles'}`);
+      bindSlider('input-quantize-x', 'val-quantize-x', 'horizontalSteps', (v) => `${v}`);
+      bindSlider('input-quantize-y', 'val-quantize-y', 'verticalLevels', (v) => `${v}`);
+      bindSlider('input-quantize-mix', 'val-quantize-mix', 'quantizeMix', (v) => `${v}%`);
+      const quantizeToggle = document.getElementById('input-quantize-enabled');
+      const quantizeEchoToggle = document.getElementById('input-quantize-echo');
+      quantizeToggle?.addEventListener('change', () => { state.quantizeEnabled = quantizeToggle.checked; render(); });
+      quantizeEchoToggle?.addEventListener('change', () => { state.quantizeEcho = quantizeEchoToggle.checked; render(); });
       bindSlider('input-layers', 'val-layers', 'layers', (v) => `${v}`);
       bindSlider('input-stroke', 'val-stroke', 'baseStrokePt', (v) => `${v.toFixed(1)} pt`);
       bindSlider('input-phase', 'val-phase', 'phaseStepDeg', (v) => `${v}°`);
@@ -1297,6 +1386,9 @@
           ['input-amplitude', 'val-amplitude', state.amplitudePct, (v) => `${v}%`],
           ['input-freq-mult', 'val-freq-mult', state.freqMult, (v) => `${v.toFixed(1)}×`],
           ['input-fourier', 'val-fourier', state.fourierTerms, (v) => v === 0 ? 'Sin variación' : `${v} ${v === 1 ? 'nivel' : 'niveles'}`],
+          ['input-quantize-x', 'val-quantize-x', state.horizontalSteps, (v) => `${v}`],
+          ['input-quantize-y', 'val-quantize-y', state.verticalLevels, (v) => `${v}`],
+          ['input-quantize-mix', 'val-quantize-mix', state.quantizeMix, (v) => `${v}%`],
           ['input-layers', 'val-layers', state.layers, (v) => `${v}`],
           ['input-stroke', 'val-stroke', state.baseStrokePt, (v) => `${v.toFixed(1)} pt`],
           ['input-phase', 'val-phase', state.phaseStepDeg, (v) => `${v}°`],
@@ -1309,6 +1401,8 @@
           if (inp) inp.value = val;
           if (vEl) vEl.textContent = fmt(val);
         });
+        if (quantizeToggle) quantizeToggle.checked = state.quantizeEnabled;
+        if (quantizeEchoToggle) quantizeEchoToggle.checked = state.quantizeEcho;
       }
 
       document.querySelectorAll('.preset-btn').forEach((btn) => {
@@ -1327,10 +1421,28 @@
 
           setFreqMode(state.freqMode);
           syncSlidersToState();
+          const url = new URL(window.location.href);
+          url.searchParams.set('preset', key);
+          window.history.replaceState({}, '', url);
           render();
           showToast(`Preset "${btn.textContent.trim()}" aplicado`);
         });
       });
+
+      const initialPreset = new URLSearchParams(window.location.search).get('preset');
+      if (initialPreset && PRESETS[initialPreset]) {
+        Object.assign(state, PRESETS[initialPreset]);
+        const activePresetButton = document.querySelector(`.preset-btn[data-preset="${initialPreset}"]`);
+        if (activePresetButton) {
+          document.querySelectorAll('.preset-btn').forEach((b) => {
+            b.className = b === activePresetButton
+              ? 'preset-btn px-3 py-1.5 rounded-xl text-xs font-medium bg-[#51673A]/45 text-[#DAA520] border border-[#DAA520]/45 transition cursor-pointer'
+              : 'preset-btn px-3 py-1.5 rounded-xl text-xs font-medium bg-[#1a1e15] hover:bg-[#313828] text-stone-300 border border-studio-border transition cursor-pointer';
+          });
+        }
+        setFreqMode(state.freqMode);
+        syncSlidersToState();
+      }
 
       // Alternancia manual de fondo
       if (toggleBgBtn) {
