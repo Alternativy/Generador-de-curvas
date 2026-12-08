@@ -609,10 +609,10 @@
         <!-- Control: Complejidad de la onda -->
         <div class="space-y-1.5">
           <div class="flex justify-between text-xs">
-            <label for="input-fourier" class="font-medium text-stone-200">Complejidad de la onda</label>
-            <span id="val-fourier" class="font-mono text-[#DAA520]">Sin variación</span>
+            <label for="input-fourier" class="font-medium text-stone-200">Armónicos adicionales</label>
+            <span id="val-fourier" class="font-mono text-[#DAA520]">Fundamental</span>
           </div>
-          <input id="input-fourier" type="range" min="0" max="6" step="1" value="0" class="w-full" />
+          <input id="input-fourier" type="range" min="0" max="48" step="1" value="0" class="w-full" />
         </div>
 
         <details class="rounded-xl border border-studio-border bg-[#1a1e15]/70 p-3 space-y-3">
@@ -668,10 +668,10 @@
           <!-- Grosor base -->
           <div class="space-y-1.5">
             <div class="flex justify-between text-xs">
-              <label for="input-stroke" class="text-stone-200">Grosor base</label>
+              <label for="input-stroke" class="text-stone-200">Grosor de línea</label>
               <span id="val-stroke" class="font-mono text-[#DAA520]">2.0 pt</span>
             </div>
-            <input id="input-stroke" type="range" min="0.6" max="3.5" step="0.1" value="2.0" class="w-full" />
+            <input id="input-stroke" type="range" min="0.5" max="42" step="0.1" value="2.0" class="w-full" />
           </div>
         </div>
 
@@ -1204,7 +1204,7 @@
       bindSlider('input-cycles', 'val-cycles', 'cycles', (v) => `${v.toFixed(2).replace(/\.00$/, '')} ciclos`);
       bindSlider('input-amplitude', 'val-amplitude', 'amplitudePct', (v) => `${v}%`);
       bindSlider('input-freq-mult', 'val-freq-mult', 'freqMult', (v) => `${v.toFixed(1)}×`);
-      bindSlider('input-fourier', 'val-fourier', 'fourierTerms', (v) => v === 0 ? 'Sin variación' : `${v} ${v === 1 ? 'nivel' : 'niveles'}`);
+      bindSlider('input-fourier', 'val-fourier', 'fourierTerms', (v) => v === 0 ? 'Fundamental' : `+${v} ${v === 1 ? 'armónico' : 'armónicos'}`);
       bindSlider('input-quantize-x', 'val-quantize-x', 'horizontalSteps', (v) => `${v}`);
       bindSlider('input-quantize-y', 'val-quantize-y', 'verticalLevels', (v) => `${v}`);
       bindSlider('input-quantize-mix', 'val-quantize-mix', 'quantizeMix', (v) => `${v}%`);
