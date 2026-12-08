@@ -432,6 +432,28 @@
           </div>
         </div>
 
+        <!-- Extraer paleta desde una fotografía -->
+        <details class="space-y-2 pt-3 border-t border-studio-border/80">
+          <summary class="cursor-pointer list-none flex items-center justify-between text-[11px] font-semibold uppercase tracking-wider text-[#DAA520]">
+            <span>Extraer paleta de una foto</span><span aria-hidden="true">⌄</span>
+          </summary>
+          <div class="pt-2 space-y-2">
+            <label for="input-palette-photo" class="flex items-center justify-center gap-2 px-3 py-2 rounded-xl border border-dashed border-studio-border bg-[#141711] hover:border-[#DAA520]/60 text-xs text-stone-300 cursor-pointer transition">
+              <span>Subir imagen (JPG, PNG, WebP)</span>
+              <input id="input-palette-photo" type="file" accept="image/*" class="sr-only" />
+            </label>
+            <p class="text-[10px] text-stone-500">La imagen se procesa localmente en tu navegador; no se envía a ningún servidor.</p>
+            <div id="photo-palette-result" class="hidden space-y-2">
+              <div class="flex items-center gap-2">
+                <img id="photo-palette-preview" alt="Vista previa de la imagen seleccionada" class="w-14 h-14 object-cover rounded-lg border border-studio-border" />
+                <div class="min-w-0"><p id="photo-palette-name" class="text-[10px] text-stone-300 truncate"></p><p class="text-[10px] text-stone-500">Paleta aplicada a las curvas</p></div>
+              </div>
+              <div id="photo-palette-swatches" class="grid grid-cols-5 gap-1.5"></div>
+            </div>
+            <p id="photo-palette-error" class="hidden text-[10px] text-rose-300" role="alert"></p>
+          </div>
+        </details>
+
         <!-- Selector de color personalizado -->
         <div class="space-y-1.5 pt-2 border-t border-studio-border/80">
           <div class="flex items-center justify-between">
@@ -748,6 +770,7 @@
         color2: '#DAA520',
         color3: '#31081F',
         multiColor: false,
+        paletteColors: null,
         brandLabel: 'Verde oliva',
         cycles: 1.5,
         amplitudePct: 12,
@@ -913,7 +936,9 @@
             pts.push({ x, y });
           }
 
-          const layerPalette = [state.color, state.color2, state.color3];
+          const layerPalette = state.paletteColors && state.paletteColors.length
+            ? state.paletteColors
+            : [state.color, state.color2, state.color3];
           const strokeColor = state.multiColor ? layerPalette[i % layerPalette.length] : state.color;
           let d;
           let lineJoin = 'round';
@@ -1193,6 +1218,127 @@
       bindSlider('input-tilt', 'val-tilt', 'tiltDeg', (v) => `${v}°`);
       bindSlider('input-spread', 'val-spread', 'spreadPct', (v) => `${v}%`);
 
+      // Extracción local de una paleta cromática desde una imagen
+      const photoInput = document.getElementById('input-palette-photo');
+      const photoPaletteResult = document.getElementById('photo-palette-result');
+      const photoPalettePreview = document.getElementById('photo-palette-preview');
+      const photoPaletteName = document.getElementById('photo-palette-name');
+      const photoPaletteSwatches = document.getElementById('photo-palette-swatches');
+      const photoPaletteError = document.getElementById('photo-palette-error');
+
+      function extractImagePalette(image, colorCount = 5) {
+        const canvas = document.createElement('canvas');
+        const scale = Math.min(1, 120 / Math.max(image.naturalWidth, image.naturalHeight));
+        canvas.width = Math.max(1, Math.round(image.naturalWidth * scale));
+        canvas.height = Math.max(1, Math.round(image.naturalHeight * scale));
+        const ctx = canvas.getContext('2d', { willReadFrequently: true });
+        ctx.drawImage(image, 0, 0, canvas.width, canvas.height);
+        const pixels = ctx.getImageData(0, 0, canvas.width, canvas.height).data;
+        const samples = [];
+        for (let i = 0; i < pixels.length; i += 16) {
+          if (pixels[i + 3] < 128) continue;
+          samples.push([pixels[i], pixels[i + 1], pixels[i + 2]]);
+        }
+        if (!samples.length) throw new Error('No se pudieron detectar píxeles opacos en la imagen.');
+        let buckets = [samples];
+        while (buckets.length < colorCount) {
+          let splitIndex = -1;
+          let splitRange = -1;
+          buckets.forEach((bucket, index) => {
+            if (bucket.length < 2) return;
+            const ranges = [0, 1, 2].map(channel => {
+              const values = bucket.map(pixel => pixel[channel]);
+              return Math.max(...values) - Math.min(...values);
+            });
+            const range = Math.max(...ranges);
+            if (range > splitRange) { splitRange = range; splitIndex = index; }
+          });
+          if (splitIndex < 0 || splitRange <= 0) break;
+          const bucket = buckets.splice(splitIndex, 1)[0];
+          const ranges = [0, 1, 2].map(channel => {
+            const values = bucket.map(pixel => pixel[channel]);
+            return Math.max(...values) - Math.min(...values);
+          });
+          const channel = ranges.indexOf(Math.max(...ranges));
+          bucket.sort((a, b) => a[channel] - b[channel]);
+          const midpoint = Math.floor(bucket.length / 2);
+          buckets.push(bucket.slice(0, midpoint), bucket.slice(midpoint));
+        }
+        return buckets.map(bucket => {
+          const total = bucket.reduce((acc, pixel) => [acc[0] + pixel[0], acc[1] + pixel[1], acc[2] + pixel[2]], [0, 0, 0]);
+          const rgb = total.map(value => Math.round(value / bucket.length));
+          return { hex: '#' + rgb.map(value => value.toString(16).padStart(2, '0')).join('').toUpperCase(), weight: bucket.length };
+        }).sort((a, b) => b.weight - a.weight).map(item => item.hex);
+      }
+
+      function applyPhotoPalette(colors, fileName, imageUrl) {
+        state.paletteColors = colors;
+        state.color = colors[0];
+        state.color2 = colors[1] || colors[0];
+        state.color3 = colors[2] || colors[1] || colors[0];
+        state.multiColor = true;
+        state.brandLabel = 'Paleta de fotografía';
+        if (inputColor) inputColor.value = state.color;
+        if (inputHexText) inputHexText.value = state.color;
+        if (colorHexLabel) colorHexLabel.textContent = state.color;
+        if (colorPickerPreview) colorPickerPreview.style.backgroundColor = state.color;
+        if (activeBrandTag) activeBrandTag.textContent = state.brandLabel;
+        if (inputColor2) inputColor2.value = state.color2;
+        if (inputColor3) inputColor3.value = state.color3;
+        if (colorPreview2) colorPreview2.style.backgroundColor = state.color2;
+        if (colorPreview3) colorPreview3.style.backgroundColor = state.color3;
+        if (hexLabel2) hexLabel2.textContent = state.color2;
+        if (hexLabel3) hexLabel3.textContent = state.color3;
+        if (toggleMultiColorBtn) {
+          toggleMultiColorBtn.textContent = 'Combinado: On';
+          toggleMultiColorBtn.className = 'px-2.5 py-1 rounded-lg text-[10px] font-mono bg-[#51673A]/45 text-[#DAA520] border border-[#DAA520]/40 transition cursor-pointer';
+        }
+        if (multiColorControls) multiColorControls.classList.remove('hidden');
+        if (photoPalettePreview) photoPalettePreview.src = imageUrl;
+        if (photoPaletteName) photoPaletteName.textContent = fileName;
+        if (photoPaletteSwatches) {
+          photoPaletteSwatches.innerHTML = '';
+          colors.forEach(hex => {
+            const swatch = document.createElement('div');
+            swatch.className = 'h-8 rounded-lg border border-white/10';
+            swatch.style.backgroundColor = hex;
+            swatch.title = hex;
+            photoPaletteSwatches.appendChild(swatch);
+          });
+        }
+        if (photoPaletteResult) photoPaletteResult.classList.remove('hidden');
+        if (photoPaletteError) photoPaletteError.classList.add('hidden');
+        syncBackgroundToColor(state.color);
+        render();
+      }
+
+      if (photoInput) {
+        photoInput.addEventListener('change', () => {
+          const file = photoInput.files && photoInput.files[0];
+          if (!file) return;
+          if (!file.type.startsWith('image/')) {
+            if (photoPaletteError) { photoPaletteError.textContent = 'Seleccioná un archivo de imagen válido.'; photoPaletteError.classList.remove('hidden'); }
+            return;
+          }
+          const imageUrl = URL.createObjectURL(file);
+          const image = new Image();
+          image.onload = () => {
+            try {
+              const colors = extractImagePalette(image, 5);
+              applyPhotoPalette(colors, file.name, imageUrl);
+            } catch (error) {
+              URL.revokeObjectURL(imageUrl);
+              if (photoPaletteError) { photoPaletteError.textContent = error.message || 'No se pudo extraer la paleta.'; photoPaletteError.classList.remove('hidden'); }
+            }
+          };
+          image.onerror = () => {
+            URL.revokeObjectURL(imageUrl);
+            if (photoPaletteError) { photoPaletteError.textContent = 'No se pudo abrir la imagen seleccionada.'; photoPaletteError.classList.remove('hidden'); }
+          };
+          image.src = imageUrl;
+        });
+      }
+
       // Gestión de color y paletas
       const inputColor = document.getElementById('input-color');
       const inputHexText = document.getElementById('input-hex-text');
@@ -1203,6 +1349,7 @@
       function applyColor(hex, brandName) {
         const normalized = hex.toUpperCase();
         state.color = normalized;
+        state.paletteColors = null;
         state.brandLabel = brandName || 'Color Personalizado';
 
         if (inputColor) inputColor.value = normalized;
@@ -1273,6 +1420,7 @@
 
       if (inputColor2) {
         inputColor2.addEventListener('input', () => {
+          state.paletteColors = null;
           state.color2 = inputColor2.value.toUpperCase();
           if (colorPreview2) colorPreview2.style.backgroundColor = state.color2;
           if (hexLabel2) hexLabel2.textContent = state.color2;
@@ -1282,6 +1430,7 @@
 
       if (inputColor3) {
         inputColor3.addEventListener('input', () => {
+          state.paletteColors = null;
           state.color3 = inputColor3.value.toUpperCase();
           if (colorPreview3) colorPreview3.style.backgroundColor = state.color3;
           if (hexLabel3) hexLabel3.textContent = state.color3;
